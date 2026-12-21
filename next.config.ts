@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  // Dev only: lets a phone on the same Wi-Fi open the dev server by IP (e.g. http://192.168.0.2:3000).
+  allowedDevOrigins: ["192.168.*.*"],
   images: {
     qualities: [60, 65, 70, 75],
   },

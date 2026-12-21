@@ -16,6 +16,7 @@ export default function Reveal({
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    document.documentElement.classList.add("js-ready"); // the script runs: turn off the CSS safety net
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
