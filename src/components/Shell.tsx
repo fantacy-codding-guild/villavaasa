@@ -15,13 +15,10 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/30 bg-sapphire/95 px-4 py-3 text-ivory sm:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/30 bg-sapphire/95 px-4 py-2 text-ivory sm:px-10">
       <div className="flex items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-2 whitespace-nowrap font-serif text-[0.95rem] tracking-[0.14em] sm:text-xl sm:tracking-[0.22em]">
-          <Image src="/img/logo-mark-light.webp" alt="Villa Vaasa" width={45} height={44} quality={75} loading="eager" />
-          <span className="hidden min-[360px]:inline">
-            VILLA <span className="text-gold">VAASA</span>
-          </span>
+        <Link href="/" className="shrink-0">
+          <Image src="/img/logo-light.webp" alt="Villa Vaasa" width={92} height={64} quality={80} loading="eager" className="h-14 w-auto lg:h-16" />
         </Link>
         <nav className="hidden gap-6 whitespace-nowrap text-sm tracking-wider lg:flex xl:gap-7">
           {nav.map(([label, href]) => (

@@ -16,7 +16,8 @@ html {
   scroll-behavior: smooth;
 }
 /* No background scrolling while the photo viewer is open */
-html:has(dialog[open]) {
+html:has(dialog[open]),
+html:has([data-tour-full]) {
   overflow: hidden;
 }
 
@@ -39,11 +40,35 @@ body {
   transform: none;
 }
 
+.bob {
+  animation: bob 2.2s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(8px);
+  }
+}
+.shimmer {
+  background: linear-gradient(110deg, #d4af37, #f4e08a, #ca6702, #d4af37);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -250% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .bob,
+  .shimmer {
     animation: none !important;
     transition: none !important;
     opacity: 1;

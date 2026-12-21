@@ -1,19 +1,21 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RoomCard from "@/components/RoomCard";
 import TourFrame from "@/components/TourFrame";
 import { Footer, Header } from "@/components/Shell";
-import { Title } from "@/components/ui";
+import { Ornament, Title } from "@/components/ui";
 import {
   about,
   aboutClosing,
   CHECK_IN,
   CHECK_OUT,
   dayOut,
+  drone,
   experiences,
   facilities,
   fromBengaluru,
+  heroMobile,
   homeGallery,
   inr,
   reception,
@@ -26,6 +28,12 @@ import {
   rooms,
 } from "@/data/resort";
 
+// Phones get a portrait crop; the wide drone photo would be blurry when stretched to fit.
+const heroAlt = "Aerial view of Villa Vaasa resort and lake";
+const hero = { alt: heroAlt, fill: true, quality: 60, sizes: "100vw", loading: "eager", fetchPriority: "high" } as const;
+const { props: heroWide } = getImageProps({ ...hero, src: drone[0] });
+const { props: heroPortrait } = getImageProps({ ...hero, src: heroMobile });
+
 const tile = (i: number) => (i === 0 ? "sm:col-span-2 sm:row-span-2" : "");
 const outlineButton = "inline-block rounded-full border border-sapphire px-8 py-3 text-sm tracking-wider text-sapphire transition duration-500 hover:bg-sapphire hover:text-ivory";
 
@@ -34,14 +42,34 @@ export default function Home() {
     <>
       <Header />
       <main>
+        {/* HERO (client, 22 Dec: the old hero without the eyebrow and tagline) */}
+        <section id="top" className="relative flex min-h-screen items-center justify-center overflow-hidden bg-sapphire text-center text-ivory">
+          <picture>
+            <source media="(orientation: portrait)" srcSet={heroPortrait.srcSet} sizes="100vw" />
+            <img {...heroWide} alt={heroAlt} className="object-cover" />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-b from-sapphire/80 via-peacock/55 to-sapphire/85" />
+          <div className="relative z-10 px-6">
+            <h1 className="shimmer font-serif text-[2.6rem] leading-tight tracking-[0.1em] sm:text-7xl lg:text-8xl">Villa Vaasa</h1>
+            <div className="mt-6 brightness-175"><Ornament /></div>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <a href="#tour" className="rounded-full bg-gold px-8 py-3 text-sm font-medium tracking-wider text-sapphire transition duration-500 hover:bg-ivory">Take the Virtual Tour</a>
+              <Link href="/rooms" className="rounded-full border border-ivory/60 px-8 py-3 text-sm tracking-wider transition duration-500 hover:border-gold hover:text-gold">Explore Rooms</Link>
+            </div>
+          </div>
+          <a href="#tour" aria-label="Scroll down" className="bob absolute bottom-6 left-1/2 -translate-x-1/2 text-gold">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </a>
+        </section>
+
         {/* AERIAL VIEW: the 360° tour opens at the aerial overview (lake, reception). Loads only when tapped. */}
-        <section id="tour" className="scroll-mt-16 bg-white px-5 pb-20 pt-28 sm:px-10 sm:pt-32">
-          <Title as="h1" title="A view through Villa Vaasa" />
-          <TourFrame preload />
+        <section id="tour" className="scroll-mt-24 bg-white px-5 py-24 sm:px-10">
+          <Title title="A view through Villa Vaasa" />
+          <TourFrame />
         </section>
 
         {/* STORY */}
-        <section id="story" className="mx-auto grid max-w-6xl scroll-mt-16 items-center gap-12 px-5 py-24 sm:px-10 md:grid-cols-2">
+        <section id="story" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-5 py-24 sm:px-10 md:grid-cols-2">
           <Reveal>
             <h2 className="mb-6 font-serif text-3xl tracking-wide text-sapphire sm:text-4xl">About Villa Vaasa</h2>
             {about.map((paragraph) => (
@@ -131,7 +159,7 @@ export default function Home() {
         </section>
 
         {/* LOCATION */}
-        <section id="location" className="scroll-mt-16 bg-peacock px-5 py-24 text-ivory sm:px-10">
+        <section id="location" className="scroll-mt-24 bg-sapphire px-5 py-24 text-ivory sm:px-10">
           <Title light eyebrow="Find us" title="Chikkamagaluru, Karnataka" />
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
             <Reveal>
@@ -143,14 +171,19 @@ export default function Home() {
               </div>
             </Reveal>
             <Reveal delay={150}>
-              <iframe
-                src={resortMapEmbedUrl}
-                title="Villa Vaasa on Google Maps"
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="aspect-[4/3] w-full rounded-xl border border-gold/50 sm:aspect-video"
-              />
+              {/* The box sets the shape; the map fills it, so it lines up on every screen size. */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-gold/50 sm:aspect-video">
+                <iframe
+                  src={resortMapEmbedUrl}
+                  title="Villa Vaasa on Google Maps"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  width="100%"
+                  height="100%"
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              </div>
               <a href={resortMapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm text-gold underline underline-offset-4">
                 Open in Google Maps →
               </a>

@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [60, 65, 70, 75],
   },
+  // 360° tour: our branded files are in public/tour (npm run tour); everything else (photo tiles, previews,
+  // fonts) comes from Turiya's hosted copy, proxied so the browser sees one origin. Only used when no
+  // file in public/tour matches.
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [{ source: "/tour/:path*", destination: "https://www.turiya.co/360/VillaVaasa/:path*" }],
+    };
+  },
   turbopack: {
     rules: {
       "*.css": {

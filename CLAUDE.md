@@ -84,11 +84,11 @@ user guide and staff training.
 - Fonts (via `next/font`): Cinzel for headings and the header name (Roman capitals like the logo lettering; the logo's
   crossbar-less A is custom and no web font copies it), Jost for body text, Cormorant italic only for taglines
   (`font-accent`). Desktop nav shows from 1024px; below that the menu button.
-- Client logo: header uses the emblem, footer the full logo, headings use the client's gold leaf divider.
+- Client logo: header and footer use the full light logo (`logo-light.webp`), headings use the client's gold leaf divider.
   On dark backgrounds the brown lettering is swapped for ivory (client to approve).
-- Feel: classic, royal, calm. Scroll-reveal, gentle hover lifts.
-- Home page opens (client revision, 22 Dec 2026) with the aerial 360° view on white, h1 "A view through Villa
-  Vaasa"; the old photo hero, peacock feathers and the footer tagline were removed at the client's request.
+- Feel: classic, royal, calm. Scroll-reveal, gold shimmer on the hero name, gentle hover lifts.
+- Home page (client revisions, 22 Dec 2026): photo hero with only "Villa Vaasa" and the two buttons (no eyebrow,
+  no tagline, no feathers), then the aerial 360° view on white titled "A view through Villa Vaasa". Footer tagline removed.
   The About section uses the client's official copy verbatim (`about` in `resort.ts`).
   Respect `prefers-reduced-motion`. Keep animations CSS-only where possible.
 
@@ -99,7 +99,8 @@ user guide and staff training.
   and site icons. It skips files that already exist.
 - `next/image` with correct `sizes`, quality 60-75, `preload` only for the first photo on a page.
   Phones get a portrait crop of the hero drone photo.
-- The 360° tour (Turiya iframe) loads **only after the visitor taps**. Keep it that way.
+- The 360° tour iframe loads **only after the visitor taps**. Keep it that way. On phones it then opens full
+  screen (a fixed layer with a Close button); on bigger screens it plays in the page with a Full screen button.
 - The Google map is lazy-loaded with an "Open in Google Maps" link below it.
 - Home page first load is about 430 KB on mobile. Keep it under about 1 MB.
 
@@ -145,9 +146,13 @@ Done (Phase 1):
   cards carry a "360° Tour" badge.
   The client's final Turiya files (21 Dec 2026) have the same tour as Turiya's hosted copy; kept as a backup
   in `../villavaasa-originals/360-tour/` (about 380 MB, 18,000 files, too big for the repo).
-- Branded tour copy: `npm run tour` writes `../villavaasa-originals/360-tour/site` (13,504 files, ~390 MB) with the
-  peacock palette, the ivory logo, no Turiya logo, and no second start screen inside the site. The site uses it once
-  `NEXT_PUBLIC_TOUR_URL` is set to wherever it is uploaded; until then it uses Turiya's hosted tour (brown/grey).
+- Branded tour (22 Dec 2026): `npm run tour` writes the changed tour files (~2 MB) to `public/tour/`: peacock
+  palette, Villa Vaasa logos and links, the tour's white-label switch on (no tour-maker logo or link anywhere a
+  visitor can see), no tour-maker analytics, and no second start screen inside the site. The site serves
+  `/tour/index.html`; the photo tiles still come from Turiya's server through the `/tour` fallback rewrite in
+  `next.config.ts` (proxied by Vercel, so it counts toward Vercel bandwidth). `--full` also writes a complete
+  standalone copy (13,504 files) for a static host if Turiya's hosting ever ends. Kept on purpose: the
+  "License: Turiya Avastha" comment in `pano2vr_player.js` (the Pano2VR licence notice).
 
 ## 12. Open items / questions for the developer or client
 
@@ -162,9 +167,9 @@ Done (Phase 1):
 5. Privacy notice approval; how long emailed IDs are kept; who can open the reservations inbox.
 6. Facilities for each room (AC, TV, Wi-Fi, hot water).
 7. Food photos and a short video reel.
-8. The tour is hosted by Turiya. The branded copy needs a static host for ~13,500 files (e.g. Cloudflare Pages, free,
-   20,000-file limit), in the client's account. The client should check their Turiya agreement allows removing the
-   "Created by Turiya" credit. Turiya's tour also has panoramas titled "Daisy"
+8. The tour's photo tiles are still served by Turiya (proxied through the site). If that hosting ends, upload the
+   `--full` copy to a static host (e.g. Cloudflare Pages, free, 20,000-file limit) and set `NEXT_PUBLIC_TOUR_URL`.
+   The client should check their Turiya agreement allows removing the "Created by Turiya" credit. Turiya's tour also has panoramas titled "Daisy"
    and "Blue Bell", which supports question 2.
 8a. Menu and Day Out prices state GST at 18%, as the client gave them: confirm with their CA. Day Out pool hours
    (10 AM - 5 PM) differ from the stay guests' outdoor activity timings (9-12, 4-7): confirm both.

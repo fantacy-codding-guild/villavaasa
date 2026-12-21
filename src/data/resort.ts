@@ -46,9 +46,9 @@ export const about = [
 export const aboutClosing = "“A BEAUTIFUL VAASA FOR YOU”.";
 
 // ---- 360° tour ------------------------------------------------------------
-// NEXT_PUBLIC_TOUR_URL: our branded copy (`npm run tour`, then upload ../villavaasa-originals/360-tour/site).
-// Without it, Turiya's hosted tour (moved from .../V7/ on 21 Dec 2026). "#nodeN" opens one panorama.
-export const TOUR_URL = process.env.NEXT_PUBLIC_TOUR_URL || "https://www.turiya.co/360/VillaVaasa/";
+// Our branded tour: public/tour (npm run tour) plus Turiya's photo tiles through the /tour rewrite in next.config.ts.
+// NEXT_PUBLIC_TOUR_URL can point elsewhere (e.g. a full standalone copy). "#nodeN" opens one panorama.
+export const TOUR_URL = process.env.NEXT_PUBLIC_TOUR_URL || "/tour/index.html";
 const roomTour = (node: number) => `${TOUR_URL}#node${node}`;
 
 // ---- Rooms ----------------------------------------------------------------

@@ -41,7 +41,7 @@ export default function DiningPage() {
         </div>
 
         {menus.map((menu) => (
-          <section key={menu.id} id={menu.id} className="mx-auto max-w-6xl scroll-mt-20 pt-20">
+          <section key={menu.id} id={menu.id} className="mx-auto max-w-6xl scroll-mt-24 pt-20">
             <div className="mb-8 border-b border-gold/50 pb-4 text-center">
               <h2 className="font-serif text-4xl text-sapphire">{menu.title}</h2>
               <p className="mt-2 text-sm tracking-wider text-bronze">{menu.hours}</p>

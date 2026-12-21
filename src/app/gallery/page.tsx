@@ -24,7 +24,7 @@ export default function GalleryPage() {
         </nav>
         <div className="mx-auto max-w-6xl">
           {galleryGroups.map((group) => (
-            <section key={group.id} id={group.id} className="scroll-mt-20 pt-16">
+            <section key={group.id} id={group.id} className="scroll-mt-24 pt-16">
               <h2 className="mb-6 border-b border-gold/40 pb-3 font-serif text-3xl">{group.title}</h2>
               <PhotoGrid photos={group.photos} />
             </section>
