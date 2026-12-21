@@ -86,7 +86,8 @@ user guide and staff training.
   (`font-accent`). Desktop nav shows from 1024px; below that the menu button.
 - Client logo: header uses the emblem, footer the full logo, headings use the client's gold leaf divider.
   On dark backgrounds the brown lettering is swapped for ivory (client to approve).
-- Feel: classic, royal, calm. Animated SVG peacock feathers in the hero, scroll-reveal, gentle hover lifts.
+- Feel: classic, royal, calm. Scroll-reveal, gold shimmer on the hero name, gentle hover lifts (hero feathers
+  removed at the client's request, 22 Dec 2026).
   Respect `prefers-reduced-motion`. Keep animations CSS-only where possible.
 
 ## 7. Performance rules (guests are often on slow mobile networks)
@@ -107,7 +108,7 @@ user guide and staff training.
 - `scripts/optimize-images.mjs`: which original photo folder belongs to which room, and photo order.
 - `src/app/`: home, `rooms`, `rooms/[slug]`, `gallery`, `book`, `policies`, `faq`, `privacy`,
   `api/booking` (booking request endpoint), sitemap, robots, not-found.
-- `src/components/`: `Shell` (header, footer), `MobileMenu`, `ui` (Title, Ornament), `Reveal`, `Feather`,
+- `src/components/`: `Shell` (header, footer), `MobileMenu`, `ui` (Title, Ornament), `Reveal`,
   `TourFrame`, `PhotoGrid` (grid + full-screen viewer), `BookingForm`.
 - `src/lib/booking.ts` (form rules shared by browser and server), `src/lib/email.ts` (Resend emails).
 

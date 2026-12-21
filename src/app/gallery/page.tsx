@@ -14,7 +14,7 @@ export default function GalleryPage() {
     <>
       <Header />
       <main className="px-5 pb-24 pt-36 sm:px-10">
-        <Title as="h1" eyebrow="Gallery" title="Moments at Vaasa" />
+        <Title as="h1" eyebrow="Gallery" title="Moments at Villa Vaasa" />
         <nav aria-label="Gallery sections" className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
           {galleryGroups.map((group) => (
             <a key={group.id} href={`#${group.id}`} className="rounded-full border border-gold/60 px-5 py-2 text-sm tracking-wider transition duration-500 hover:bg-sapphire hover:text-ivory">

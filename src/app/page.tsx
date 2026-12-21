@@ -1,6 +1,5 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import Feather from "@/components/Feather";
 import Reveal from "@/components/Reveal";
 import TourFrame from "@/components/TourFrame";
 import { Footer, Header } from "@/components/Shell";
@@ -46,8 +45,6 @@ export default function Home() {
             <img {...heroWide} alt={heroAlt} className="object-cover" />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-sapphire/80 via-peacock/55 to-sapphire/85" />
-          <Feather className="absolute -left-10 bottom-0 h-[70vh] opacity-30 sm:left-[6%]" />
-          <Feather className="absolute -right-10 bottom-0 h-[70vh] -scale-x-100 opacity-30 sm:right-[6%]" delay={0.4} />
           <div className="relative z-10 px-6">
             <p className="mb-5 text-xs uppercase tracking-[0.4em] text-gold">Boutique Resort · Chikkamagaluru</p>
             <h1 className="shimmer font-serif text-[2.6rem] leading-tight tracking-[0.1em] sm:text-7xl lg:text-8xl">Villa Vaasa</h1>
@@ -146,7 +143,7 @@ export default function Home() {
         <section className="mx-auto grid max-w-6xl gap-6 px-5 pt-24 sm:px-10 md:grid-cols-2">
           {[
             ["/dining", "Savoury", "Dine with us", "Breakfast, lunch and dinner with North Indian, South Indian, Chinese, Continental and Malnad dishes.", "See the menu →"],
-            ["/day-out", "Day Out", "Spend a day at Vaasa", `Pool, games, lake trail and lunch at Savoury, ${dayOut.hours}. From ${inr(dayOut.tariff.reduce((sum, [, adult]) => sum + adult, 0))} + GST per adult.`, "Day Out details →"],
+            ["/day-out", "Day Out", "Spend a day at Villa Vaasa", `Pool, games, lake trail and lunch at Savoury, ${dayOut.hours}. From ${inr(dayOut.tariff.reduce((sum, [, adult]) => sum + adult, 0))} + GST per adult.`, "Day Out details →"],
           ].map(([href, eyebrow, title, text, cta], i) => (
             <Reveal key={href} delay={i * 120}>
               <Link href={href} className="group block h-full rounded-2xl border border-gold/50 bg-white p-8 shadow-lg shadow-peacock/10 transition duration-500 hover:-translate-y-1 hover:shadow-2xl">
@@ -161,7 +158,7 @@ export default function Home() {
 
         {/* GALLERY */}
         <section id="gallery" className="mx-auto max-w-6xl px-5 py-24 sm:px-10">
-          <Title eyebrow="Gallery" title="Moments at Vaasa" />
+          <Title eyebrow="Gallery" title="Moments at Villa Vaasa" />
           <div className="grid auto-rows-[160px] gap-3 sm:auto-rows-[200px] sm:grid-cols-4">
             {homeGallery.map(({ src, alt }, i) => (
               <Reveal key={src} delay={(i % 4) * 80} className={`h-full ${tile(i)}`}>

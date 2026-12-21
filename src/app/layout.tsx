@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${jost.variable} antialiased`}>
       <body className="min-h-screen">
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}.draw,.fade-in{opacity:1!important;stroke-dashoffset:0!important}`}</style>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
       </body>
