@@ -9,7 +9,7 @@ export default function MobileMenu({ nav }: { nav: string[][] }) {
   const close = () => menu.current?.removeAttribute("open");
 
   return (
-    <details ref={menu} className="relative md:hidden">
+    <details ref={menu} className="relative lg:hidden">
       <summary aria-label="Menu" className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-gold/60 text-gold">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />

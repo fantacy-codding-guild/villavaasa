@@ -22,7 +22,7 @@ export default function DiningPage() {
             <Image src="/img/resort/dsc04719.webp" alt="Savoury restaurant beside the pool" fill preload quality={65} sizes="(min-width:768px) 480px, 100vw" className="object-cover" />
           </div>
           <div className="text-center md:text-left">
-            <p className="font-serif text-2xl italic text-peacock">Bon Appétit with Nature</p>
+            <p className="font-accent text-2xl italic text-peacock">Bon Appétit with Nature</p>
             <p className="mt-3 leading-7 text-sapphire/80">
               Our signature restaurant serves a fusion of flavours in a bright, open setting overlooking the pool, lake and greenery.
             </p>

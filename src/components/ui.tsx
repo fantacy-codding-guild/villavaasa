@@ -10,7 +10,7 @@ export function Title({ eyebrow, title, light = false, as: Heading = "h2" }: { e
   return (
     <Reveal className="mb-12 text-center">
       <p className={`mb-3 text-xs uppercase tracking-[0.35em] ${light ? "text-gold" : "text-bronze"}`}>{eyebrow}</p>
-      <Heading className={`mb-5 font-serif text-4xl sm:text-5xl ${light ? "text-ivory" : "text-sapphire"}`}>{title}</Heading>
+      <Heading className={`mb-5 font-serif text-3xl tracking-wide sm:text-[2.6rem] sm:leading-tight ${light ? "text-ivory" : "text-sapphire"}`}>{title}</Heading>
       <Ornament />
     </Reveal>
   );

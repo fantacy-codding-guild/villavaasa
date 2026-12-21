@@ -37,9 +37,9 @@ export const heroMobile = "/img/hero-mobile.webp"; // portrait crop of drone[0]
 export const reception = webp("reception", [4304, 4310, 4320]);
 
 // ---- 360° tour ------------------------------------------------------------
-// Hosted by Turiya (the client's final tour files match it; a copy is in ../villavaasa-originals/360-tour).
-// Turiya moved it from .../V7/ on 21 Dec 2026; recheck if it breaks. "#nodeN" opens one panorama.
-export const TOUR_URL = "https://www.turiya.co/360/VillaVaasa/";
+// NEXT_PUBLIC_TOUR_URL: our branded copy (`npm run tour`, then upload ../villavaasa-originals/360-tour/site).
+// Without it, Turiya's hosted tour (moved from .../V7/ on 21 Dec 2026). "#nodeN" opens one panorama.
+export const TOUR_URL = process.env.NEXT_PUBLIC_TOUR_URL || "https://www.turiya.co/360/VillaVaasa/";
 const roomTour = (node: number) => `${TOUR_URL}#node${node}`;
 
 // ---- Rooms ----------------------------------------------------------------

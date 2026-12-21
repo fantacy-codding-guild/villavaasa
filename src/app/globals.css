@@ -7,7 +7,8 @@
   --color-gold: #d4af37;
   --color-bronze: #ca6702;
   --color-ivory: #f8f9fa;
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-cinzel), Georgia, serif;
+  --font-accent: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jost), system-ui, sans-serif;
 }
 

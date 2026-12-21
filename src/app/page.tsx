@@ -50,8 +50,8 @@ export default function Home() {
           <Feather className="absolute -right-10 bottom-0 h-[70vh] -scale-x-100 opacity-30 sm:right-[6%]" delay={0.4} />
           <div className="relative z-10 px-6">
             <p className="mb-5 text-xs uppercase tracking-[0.4em] text-gold">Boutique Resort · Chikkamagaluru</p>
-            <h1 className="shimmer font-serif text-6xl leading-tight sm:text-8xl">Villa Vaasa</h1>
-            <p className="mx-auto mt-4 max-w-xl font-serif text-xl italic text-ivory/90 sm:text-2xl">A beautiful Vaasa for you</p>
+            <h1 className="shimmer font-serif text-[2.6rem] leading-tight tracking-[0.1em] sm:text-7xl lg:text-8xl">Villa Vaasa</h1>
+            <p className="mx-auto mt-4 max-w-xl font-accent text-2xl italic text-ivory/90 sm:text-3xl">A beautiful Vaasa for you</p>
             <div className="mt-6 brightness-175"><Ornament /></div>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a href="#tour" className="rounded-full bg-gold px-8 py-3 text-sm font-medium tracking-wider text-sapphire transition duration-500 hover:bg-ivory">Take the Virtual Tour</a>

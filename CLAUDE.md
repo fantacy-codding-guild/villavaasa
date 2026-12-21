@@ -81,7 +81,9 @@ user guide and staff training.
 
 - Palette: Peacock Blue `#005F73`, Royal Sapphire `#0A2463`, Emerald Crest `#0A9396`,
   Bronze `#CA6702`, Gold `#D4AF37`, Soft Ivory `#F8F9FA`. Theme tokens in `globals.css`.
-- Fonts: Cormorant Garamond (headings) and Jost (body), via `next/font`.
+- Fonts (via `next/font`): Cinzel for headings and the header name (Roman capitals like the logo lettering; the logo's
+  crossbar-less A is custom and no web font copies it), Jost for body text, Cormorant italic only for taglines
+  (`font-accent`). Desktop nav shows from 1024px; below that the menu button.
 - Client logo: header uses the emblem, footer the full logo, headings use the client's gold leaf divider.
   On dark backgrounds the brown lettering is swapped for ivory (client to approve).
 - Feel: classic, royal, calm. Animated SVG peacock feathers in the hero, scroll-reveal, gentle hover lifts.
@@ -139,6 +141,9 @@ Done (Phase 1):
 - 360° tour: each room page opens the tour at that room's own panorama (`#nodeN` links, all 13 rooms).
   The client's final Turiya files (21 Dec 2026) have the same tour as Turiya's hosted copy; kept as a backup
   in `../villavaasa-originals/360-tour/` (about 380 MB, 18,000 files, too big for the repo).
+- Branded tour copy: `npm run tour` writes `../villavaasa-originals/360-tour/site` (13,504 files, ~390 MB) with the
+  peacock palette, the ivory logo, no Turiya logo, and no second start screen inside the site. The site uses it once
+  `NEXT_PUBLIC_TOUR_URL` is set to wherever it is uploaded; until then it uses Turiya's hosted tour (brown/grey).
 
 ## 12. Open items / questions for the developer or client
 
@@ -153,8 +158,9 @@ Done (Phase 1):
 5. Privacy notice approval; how long emailed IDs are kept; who can open the reservations inbox.
 6. Facilities for each room (AC, TV, Wi-Fi, hot water).
 7. Food photos and a short video reel.
-8. The tour is hosted by Turiya: who pays for and maintains that hosting? If it ends, the backup copy can be hosted
-   on a static file host (needs a host that allows ~18,000 files). Turiya's tour also has panoramas titled "Daisy"
+8. The tour is hosted by Turiya. The branded copy needs a static host for ~13,500 files (e.g. Cloudflare Pages, free,
+   20,000-file limit), in the client's account. The client should check their Turiya agreement allows removing the
+   "Created by Turiya" credit. Turiya's tour also has panoramas titled "Daisy"
    and "Blue Bell", which supports question 2.
 8a. Menu and Day Out prices state GST at 18%, as the client gave them: confirm with their CA. Day Out pool hours
    (10 AM - 5 PM) differ from the stay guests' outdoor activity timings (9-12, 4-7): confirm both.

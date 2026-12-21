@@ -16,14 +16,14 @@ const nav = [
 export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/30 bg-sapphire/95 px-4 py-3 text-ivory sm:px-10">
-      <div className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 whitespace-nowrap font-serif text-xl tracking-wide sm:text-2xl">
-          <Image src="/img/logo-mark-light.webp" alt="" width={45} height={44} quality={75} loading="eager" />
-          <span>
-            Villa <span className="text-gold">Vaasa</span>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/" className="flex items-center gap-2 whitespace-nowrap font-serif text-[0.95rem] tracking-[0.14em] sm:text-xl sm:tracking-[0.22em]">
+          <Image src="/img/logo-mark-light.webp" alt="Villa Vaasa" width={45} height={44} quality={75} loading="eager" />
+          <span className="hidden min-[360px]:inline">
+            VILLA <span className="text-gold">VAASA</span>
           </span>
         </Link>
-        <nav className="hidden gap-4 text-sm tracking-wide md:flex lg:gap-7 lg:tracking-wider">
+        <nav className="hidden gap-6 whitespace-nowrap text-sm tracking-wider lg:flex xl:gap-7">
           {nav.map(([label, href]) => (
             <Link key={href} href={href} className="transition-colors hover:text-gold">
               {label}
@@ -45,7 +45,7 @@ export function Footer() {
   return (
     <footer className="bg-sapphire px-5 py-10 text-center text-sm text-ivory/70">
       <Image src="/img/logo-light.webp" alt="Villa Vaasa" width={220} height={153} quality={75} className="mx-auto mb-5" />
-      <p className="mb-4 italic">Hospitality with Heart. A beautiful Vaasa for you.</p>
+      <p className="mb-4 font-accent text-lg italic">Hospitality with Heart. A beautiful Vaasa for you.</p>
       <p className="mb-1">{resortAddress}</p>
       <p className="mb-4">
         <a href={resortPhoneHref} className="hover:text-gold">{resortPhone}</a> ·{" "}

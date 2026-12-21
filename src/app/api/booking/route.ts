@@ -4,25 +4,32 @@ import { sendToGuest, sendToResort } from "@/lib/email";
 const TOO_LARGE = "Your ID files are too large. Please keep them under 4 MB in total.";
 const fail = (error: string, status = 400) => Response.json({ error }, { status });
 
-// Simple spam brake: 5 requests an hour per visitor, 30 an hour in all (so the form cannot be used to mass-email
-// strangers). It is per server instance, so treat it as best effort.
+// Simple spam brake: 5 requests an hour per visitor. The guest copy (the only email that goes to an address the
+// visitor typed) stops after 30 an hour in all, so the form cannot mass-email strangers, while the resort still
+// gets every request. Per server instance, so treat it as best effort.
 const WINDOW = 60 * 60 * 1000;
 const MAX_PER_IP = 5;
-const MAX_TOTAL = 30;
+const MAX_GUEST_COPIES = 30;
 const recent = new Map<string, number[]>();
-let all: number[] = [];
+let guestCopies: number[] = [];
 
 function tooMany(ip: string) {
   const now = Date.now();
   for (const [key, times] of recent) {
     if (now - times[times.length - 1] > WINDOW) recent.delete(key);
   }
-  all = all.filter((t) => now - t < WINDOW);
   const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW);
-  if (times.length >= MAX_PER_IP || all.length >= MAX_TOTAL) return true;
+  if (times.length >= MAX_PER_IP) return true;
   recent.set(ip, [...times, now]);
-  all.push(now);
   return false;
+}
+
+function guestCopyAllowed() {
+  const now = Date.now();
+  guestCopies = guestCopies.filter((t) => now - t < WINDOW);
+  if (guestCopies.length >= MAX_GUEST_COPIES) return false;
+  guestCopies.push(now);
+  return true;
 }
 
 // The visitor's IP as the host's proxy saw it. Vercel sets x-real-ip; on a VPS, nginx must set it
@@ -86,8 +93,9 @@ export async function POST(request: Request) {
   }
 
   // The resort has the request, so a failed guest copy must not look like a failed booking.
-  let guestEmailed = true;
-  try {
+  let guestEmailed = guestCopyAllowed();
+  if (!guestEmailed) console.error(`Guest copy for ${ref} skipped: hourly limit reached.`);
+  else try {
     await sendToGuest(ref, booking);
   } catch (e) {
     guestEmailed = false;

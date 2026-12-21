@@ -33,7 +33,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
           <Link href="/rooms" className="text-sm text-bronze hover:underline">← All rooms</Link>
           <Reveal className="mt-6 text-center">
             <p className="text-xs uppercase tracking-[0.35em] text-bronze">{room.block}</p>
-            <h1 className="mt-3 font-serif text-5xl text-sapphire sm:text-6xl">{room.name}</h1>
+            <h1 className="mt-3 font-serif text-3xl tracking-wide text-sapphire sm:text-5xl">{room.name}</h1>
             <div className="mt-5"><Ornament /></div>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-sapphire/75">{room.desc}</p>
           </Reveal>
