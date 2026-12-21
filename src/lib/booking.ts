@@ -43,8 +43,9 @@ export function parseBooking(form: FormData) {
   if (!isCount(adults, 1, MAX_ADULTS)) return { error: "Please choose the number of adults." };
   if (!isCount(children, 0, MAX_CHILDREN)) return { error: "Please choose the number of children." };
   if (children > 0 && !childAges) return { error: "Please enter the children's ages." };
-  // The name appears in the guest's email, so links and line breaks are not allowed in it.
-  if (name.length < 2 || /[/:<>@\r\n]/.test(name)) return { error: "Please enter your full name." };
+  // The name appears in the email to the guest, so only letters, spaces, ' - and initials ("K. Ramesh") are allowed:
+  // nothing that could read as a link ("site.com") or a phone number.
+  if (name.length < 2 || !/^[\p{L}\p{M}' .-]+$/u.test(name) || /\.\S/.test(name)) return { error: "Please enter your full name (letters only)." };
   if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email)) return { error: "Please enter a valid email address." };
   if (!/^\+?[\d\s-]{8,20}$/.test(phone)) return { error: "Please enter a valid phone number." };
   if (nationality !== "Indian" && nationality !== "Foreign national") return { error: "Please choose your nationality." };

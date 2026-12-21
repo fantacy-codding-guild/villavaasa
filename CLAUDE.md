@@ -70,6 +70,8 @@ user guide and staff training.
   about, and read only the one relevant guide. Do not scan `node_modules` or `.next`.
 - Hosting is not decided yet (Vercel or a VPS). Decide before Phase 2 (database + webhooks). Accounts
   should be in the client's name.
+  The booking spam limit reads the visitor IP from `x-real-ip` (Vercel sets it). On a VPS, nginx must send
+  `proxy_set_header X-Real-IP $remote_addr;` or every visitor shares one limit.
 - Environment variables are listed in `.env.example`. Secrets live in `.env.local` (never committed).
 - Phase 2 will need: Postgres (Neon or Supabase), Razorpay or Cashfree, a WhatsApp provider. Email already
   uses Resend (domain `villavaasa.com` verified; mailbox is Microsoft 365). Tell the developer running

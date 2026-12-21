@@ -4,20 +4,31 @@ import { sendToGuest, sendToResort } from "@/lib/email";
 const TOO_LARGE = "Your ID files are too large. Please keep them under 4 MB in total.";
 const fail = (error: string, status = 400) => Response.json({ error }, { status });
 
-// Simple spam brake. It is per server instance, so treat it as best effort.
+// Simple spam brake: 5 requests an hour per visitor, 30 an hour in all (so the form cannot be used to mass-email
+// strangers). It is per server instance, so treat it as best effort.
 const WINDOW = 60 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_PER_IP = 5;
+const MAX_TOTAL = 30;
 const recent = new Map<string, number[]>();
+let all: number[] = [];
 
 function tooMany(ip: string) {
   const now = Date.now();
   for (const [key, times] of recent) {
     if (now - times[times.length - 1] > WINDOW) recent.delete(key);
   }
+  all = all.filter((t) => now - t < WINDOW);
   const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW);
-  if (times.length >= MAX_PER_WINDOW) return true;
+  if (times.length >= MAX_PER_IP || all.length >= MAX_TOTAL) return true;
   recent.set(ip, [...times, now]);
+  all.push(now);
   return false;
+}
+
+// The visitor's IP as the host's proxy saw it. Vercel sets x-real-ip; on a VPS, nginx must set it
+// (proxy_set_header X-Real-IP $remote_addr). Never trust the first x-forwarded-for entry: the visitor can write it.
+function clientIp(headers: Headers) {
+  return headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
 }
 
 // Checks the file's real contents, not its name.
@@ -30,7 +41,10 @@ function extensionOf(bytes: Buffer) {
 
 export async function POST(request: Request) {
   if (request.headers.get("sec-fetch-site") === "cross-site") return fail("Not allowed.", 403);
-  if (Number(request.headers.get("content-length")) > MAX_UPLOAD_BYTES + 100_000) return fail(TOO_LARGE, 413);
+  // Browsers always send the size; without it the whole body would be read into memory before any check.
+  const size = Number(request.headers.get("content-length"));
+  if (!size) return fail("We could not read the form. Please try again.", 411);
+  if (size > MAX_UPLOAD_BYTES + 100_000) return fail(TOO_LARGE, 413);
 
   const form = await request.formData().catch(() => null);
   if (!form) return fail("We could not read the form. Please try again.");
@@ -60,7 +74,7 @@ export async function POST(request: Request) {
     console.error("Booking email is not configured. See .env.example.");
     return fail("Online requests are unavailable right now. Please call or WhatsApp us.", 503);
   }
-  if (tooMany(request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown")) {
+  if (tooMany(clientIp(request.headers))) {
     return fail("Too many requests. Please call or WhatsApp us.", 429);
   }
 
