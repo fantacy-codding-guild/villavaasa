@@ -5,7 +5,7 @@ import PhotoGrid from "@/components/PhotoGrid";
 import Reveal from "@/components/Reveal";
 import TourFrame from "@/components/TourFrame";
 import { Footer, Header } from "@/components/Shell";
-import { Ornament, Title } from "@/components/ui";
+import { Ornament } from "@/components/ui";
 import { CHECK_IN, CHECK_OUT, EXTRA_BED, getRoom, inr, rooms, whatsAppEnquiry } from "@/data/resort";
 
 export function generateStaticParams() {
@@ -37,6 +37,12 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
             <div className="mt-5"><Ornament /></div>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-sapphire/75">{room.desc}</p>
           </Reveal>
+
+          {/* The room's own 360° tour, near the top so guests see it first. */}
+          <div id="tour" className="mt-10 scroll-mt-24">
+            <p className="mb-4 text-center font-serif text-2xl tracking-wide text-sapphire">{room.tourUrl ? `${room.name} in 360°` : "Villa Vaasa in 360°"}</p>
+            <TourFrame url={room.tourUrl} poster={room.photos[0]} preload />
+          </div>
 
           <div className="mt-10">
             <PhotoGrid featureFirst photos={room.photos.map((src, i) => ({ src, alt: `${room.name}, photo ${i + 1}` }))} />
@@ -72,10 +78,6 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
           </div>
         </section>
 
-        <section className="bg-sapphire px-5 py-20 sm:px-10">
-          <Title light eyebrow="Look around" title={room.tourUrl ? `${room.name} in 360°` : "Villa Vaasa in 360°"} />
-          <TourFrame url={room.tourUrl} />
-        </section>
       </main>
       <Footer />
     </>

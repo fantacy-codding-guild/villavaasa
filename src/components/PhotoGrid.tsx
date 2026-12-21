@@ -36,7 +36,6 @@ export default function PhotoGrid({ photos, featureFirst = false }: { photos: Ph
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                preload={featured}
                 quality={featured ? 70 : 60}
                 sizes={featured ? "(min-width:1152px) 1072px, 100vw" : "(min-width:1152px) 350px, (min-width:640px) 33vw, 50vw"}
                 className="object-cover transition duration-700 group-hover:scale-105"

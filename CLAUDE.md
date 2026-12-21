@@ -86,8 +86,10 @@ user guide and staff training.
   (`font-accent`). Desktop nav shows from 1024px; below that the menu button.
 - Client logo: header uses the emblem, footer the full logo, headings use the client's gold leaf divider.
   On dark backgrounds the brown lettering is swapped for ivory (client to approve).
-- Feel: classic, royal, calm. Scroll-reveal, gold shimmer on the hero name, gentle hover lifts (hero feathers
-  removed at the client's request, 22 Dec 2026).
+- Feel: classic, royal, calm. Scroll-reveal, gentle hover lifts.
+- Home page opens (client revision, 22 Dec 2026) with the aerial 360° view on white, h1 "A view through Villa
+  Vaasa"; the old photo hero, peacock feathers and the footer tagline were removed at the client's request.
+  The About section uses the client's official copy verbatim (`about` in `resort.ts`).
   Respect `prefers-reduced-motion`. Keep animations CSS-only where possible.
 
 ## 7. Performance rules (guests are often on slow mobile networks)
@@ -108,7 +110,7 @@ user guide and staff training.
 - `scripts/optimize-images.mjs`: which original photo folder belongs to which room, and photo order.
 - `src/app/`: home, `rooms`, `rooms/[slug]`, `gallery`, `book`, `policies`, `faq`, `privacy`,
   `api/booking` (booking request endpoint), sitemap, robots, not-found.
-- `src/components/`: `Shell` (header, footer), `MobileMenu`, `ui` (Title, Ornament), `Reveal`,
+- `src/components/`: `Shell` (header, footer), `MobileMenu`, `ui` (Title, Ornament), `Reveal`, `RoomCard`,
   `TourFrame`, `PhotoGrid` (grid + full-screen viewer), `BookingForm`.
 - `src/lib/booking.ts` (form rules shared by browser and server), `src/lib/email.ts` (Resend emails).
 
@@ -118,7 +120,7 @@ user guide and staff training.
 Buttercup 14,000, Lavender 13,500, Sweet Pea 13,500 (RR Block); Magnolia 14,000, Cosmos 14,000,
 Peony 25,000, Oleander 14,000, Iris 25,000 (STR Block); Primrose 14,999, Gardenia 14,999 (Sai Kuteera);
 Begonia 20,000, Bluebell 14,999 (Sai Sundara). Matches the client's tariff sheet of 20 Dec 2026.
-Check-in 2:00 PM, check-out 12:00 PM. Phone and WhatsApp +91 99000 07479. Email reservations@villavaasa.com.
+Check-in 2:00 PM, check-out 12:00 PM. Phone and WhatsApp +91 88612 46496 (changed 22 Dec 2026). Address: Jodhal, Chikkamagaluru 577130 Karnataka. Email reservations@villavaasa.com.
 About 246 km from Bengaluru (about 4½ hours via NH 75). The staff code of conduct is never for the public site.
 
 ## 10. Photos
@@ -139,7 +141,8 @@ Done (Phase 1):
   attached and the guest a copy without it. Tested with a fake Resend only; **no real email sent yet**.
 - Logo, site icons, sitemap, robots, share image.
 - `/dining` (Savoury menu, 166 dishes, data in `src/data/menu.ts`) and `/day-out` (Day Out package, data in `resort.ts`).
-- 360° tour: each room page opens the tour at that room's own panorama (`#nodeN` links, all 13 rooms).
+- 360° tour: each room page shows its own tour right under the title (`#nodeN` links, all 13 rooms); room
+  cards carry a "360° Tour" badge.
   The client's final Turiya files (21 Dec 2026) have the same tour as Turiya's hosted copy; kept as a backup
   in `../villavaasa-originals/360-tour/` (about 380 MB, 18,000 files, too big for the repo).
 - Branded tour copy: `npm run tour` writes `../villavaasa-originals/360-tour/site` (13,504 files, ~390 MB) with the

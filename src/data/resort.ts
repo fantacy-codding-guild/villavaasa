@@ -8,10 +8,10 @@ export const EXTRA_BED = 4500; // + GST, any room
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 // ---- Contact --------------------------------------------------------------
-export const resortAddress = "Joldal Post, Channagondanahalli, Joladalu, Chikkamagaluru, Karnataka 577130";
-export const resortPhone = "+91 99000 07479"; // calls and WhatsApp
-export const resortPhoneHref = "tel:+919900007479";
-export const resortWhatsAppUrl = "https://wa.me/919900007479";
+export const resortAddress = "Jodhal, Chikkamagaluru 577130 Karnataka";
+export const resortPhone = "+91 88612 46496"; // calls and WhatsApp
+export const resortPhoneHref = "tel:+918861246496";
+export const resortWhatsAppUrl = "https://wa.me/918861246496";
 export const resortEmail = "reservations@villavaasa.com";
 export const CHECK_IN = "2:00 PM";
 export const CHECK_OUT = "12:00 PM";
@@ -35,6 +35,15 @@ const building3 = webp("building-3", [4582, 4594, 4597, 4603, 4606, 4609, 4612, 
 export const drone = ["/img/resort/dji_20261210183403_0015_d.webp", "/img/resort/dji_20261210183747_0019_d.webp"];
 export const heroMobile = "/img/hero-mobile.webp"; // portrait crop of drone[0]
 export const reception = webp("reception", [4304, 4310, 4320]);
+
+// ---- About (the client's official copy, verbatim, 22 Dec 2026) -------------------
+export const about = [
+  "Villa Vaasa is a boutique resort nestled amidst the scenic coffee estates in the picturesque landscape of Chikkamagaluru, Karnataka.",
+  "Offering a refined escape from the pace of everyday life. Surrounded by lush greenery and a private lake, the property brings together nature, thoughtful architecture, good food and warm hospitality.",
+  "More than just a destination, Villa Vaasa is an invitation to slow down, reconnect and savour the simple pleasures of life. With an emphasis on tranquillity, comfort and meaningful experiences, the brand aspires to redefine leisure through a hospitality experience that feels personal, authentic and effortlessly elegant.",
+  "Whether it’s a weekend getaway, a gathering with friends or a holiday with family, the experience is designed around good company, great surroundings and the joy of being somewhere beautiful.",
+];
+export const aboutClosing = "“A BEAUTIFUL VAASA FOR YOU”.";
 
 // ---- 360° tour ------------------------------------------------------------
 // NEXT_PUBLIC_TOUR_URL: our branded copy (`npm run tour`, then upload ../villavaasa-originals/360-tour/site).

@@ -45,7 +45,6 @@ export function Footer() {
   return (
     <footer className="bg-sapphire px-5 py-10 text-center text-sm text-ivory/70">
       <Image src="/img/logo-light.webp" alt="Villa Vaasa" width={220} height={153} quality={75} className="mx-auto mb-5" />
-      <p className="mb-4 font-accent text-lg italic">Hospitality with Heart. A beautiful Vaasa for you.</p>
       <p className="mb-1">{resortAddress}</p>
       <p className="mb-4">
         <a href={resortPhoneHref} className="hover:text-gold">{resortPhone}</a> ·{" "}
