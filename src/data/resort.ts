@@ -1,0 +1,272 @@
+// All resort content lives here. Edit this file to change text, prices or photos.
+// Photo paths point to the web files made by `npm run images` (see scripts/optimize-images.mjs).
+
+// Set NEXT_PUBLIC_SITE_URL to the live domain before launch.
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const EXTRA_BED = 4500; // + GST, any room
+export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+
+// ---- Contact --------------------------------------------------------------
+export const resortAddress = "Joldal Post, Channagondanahalli, Joladalu, Chikkamagaluru, Karnataka 577130";
+export const resortPhone = "+91 99000 07479"; // calls and WhatsApp
+export const resortPhoneHref = "tel:+919900007479";
+export const resortWhatsAppUrl = "https://wa.me/919900007479";
+export const resortEmail = "reservations@villavaasa.com";
+export const CHECK_IN = "2:00 PM";
+export const CHECK_OUT = "12:00 PM";
+export const fromBengaluru = "About 246 km from Bengaluru, roughly 4½ hours by road via NH 75 (toll road)";
+export const whatsAppMessage = (text: string) => `${resortWhatsAppUrl}?text=${encodeURIComponent(text)}`;
+export const whatsAppEnquiry = (roomName: string) =>
+  whatsAppMessage(`Hello Villa Vaasa, I would like to enquire about the ${roomName} room.\nCheck-in date:\nCheck-out date:\nAdults:\nChildren and ages:`);
+export const resortMapsUrl =
+  "https://www.google.com/maps/place/Villa+Vaasa+Homestay/@13.3210952,75.6977067,178m/data=!3m1!1e3!4m9!3m8!1s0x3bbb2700318ca8e9:0x434bd86fd58470ce!5m2!4m1!1i2!8m2!3d13.3212317!4d75.6981272";
+export const resortMapEmbedUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4000!2d75.6981272!3d13.3212317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbb2700318ca8e9%3A0x434bd86fd58470ce!2sVilla%20Vaasa%20Homestay!5e1!3m2!1sen!2sin!4v1797776270535!5m2!1sen!2sin";
+
+// ---- Photos ---------------------------------------------------------------
+const webp = (folder: string, nums: number[]) => nums.map((n) => `/img/${folder}/dsc${String(n).padStart(5, "0")}.webp`);
+const roomPhotos = (slug: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `/img/rooms/${slug}/${String(i + 1).padStart(2, "0")}.webp`);
+
+// TODO: Building 3 photos are not split by room yet (Primrose, Gardenia, Begonia, Bluebell).
+const building3 = webp("building-3", [4582, 4594, 4597, 4603, 4606, 4609, 4612, 4627, 4633, 4639, 4645, 4651, 4669, 4675, 4678, 4684, 4687, 4690]);
+
+export const drone = ["/img/resort/dji_20261210183403_0015_d.webp", "/img/resort/dji_20261210183747_0019_d.webp"];
+export const heroMobile = "/img/hero-mobile.webp"; // portrait crop of drone[0]
+export const reception = webp("reception", [4304, 4310, 4320]);
+
+// ---- 360° tour ------------------------------------------------------------
+// Hosted by Turiya (the client's final tour files match it; a copy is in ../villavaasa-originals/360-tour).
+// Turiya moved it from .../V7/ on 21 Dec 2026; recheck if it breaks. "#nodeN" opens one panorama.
+export const TOUR_URL = "https://www.turiya.co/360/VillaVaasa/";
+const roomTour = (node: number) => `${TOUR_URL}#node${node}`;
+
+// ---- Rooms ----------------------------------------------------------------
+export type Room = {
+  slug: string;
+  name: string;
+  block: string;
+  desc: string;
+  price: number; // + GST
+  photos: string[];
+  sharedPhotos?: boolean; // photos are not of this exact room; the page says so
+  tourUrl?: string; // opens the 360° tour at this room's panorama
+};
+
+// Which photo folder belongs to which room is set in scripts/optimize-images.mjs.
+export const rooms: Room[] = [
+  { slug: "magnolia", name: "Magnolia", block: "STR Block · Ground Floor", desc: "Lake & nature view room with balcony", price: 14000, photos: roomPhotos("magnolia", 4), tourUrl: roomTour(58) },
+  { slug: "cosmos", name: "Cosmos", block: "STR Block · First Floor", desc: "Lake view room with balcony", price: 14000, photos: roomPhotos("cosmos", 6), tourUrl: roomTour(55) },
+  { slug: "peony", name: "Peony", block: "STR Block · First Floor", desc: "Spacious family room with two double beds, two bathrooms, balcony, and estate & lake views", price: 25000, photos: roomPhotos("peony", 7), tourUrl: roomTour(56) },
+  { slug: "oleander", name: "Oleander", block: "STR Block · Second Floor", desc: "Lake & estate view room with balcony", price: 14000, photos: roomPhotos("oleander", 7), tourUrl: roomTour(29) },
+  { slug: "iris", name: "Iris", block: "STR Block · Second Floor", desc: "Spacious family room with two double beds, two bathrooms, balcony, and estate & nature views", price: 25000, photos: roomPhotos("iris", 10), tourUrl: roomTour(32) },
+  { slug: "forget-me-not", name: "Forget-Me-Not", block: "RR Block", desc: "Pool & lake view room with balcony", price: 14000, photos: roomPhotos("forget-me-not", 7), tourUrl: roomTour(45) },
+  { slug: "buttercup", name: "Buttercup", block: "RR Block", desc: "Lake view room with balcony", price: 14000, photos: roomPhotos("buttercup", 8), tourUrl: roomTour(41) },
+  { slug: "lavender", name: "Lavender", block: "RR Block", desc: "Pool view room", price: 13500, photos: roomPhotos("lavender", 6), tourUrl: roomTour(48) },
+  { slug: "sweet-pea", name: "Sweet Pea", block: "RR Block", desc: "Estate view room", price: 13500, photos: roomPhotos("sweet-pea", 7), tourUrl: roomTour(49) },
+  { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: building3, sharedPhotos: true, tourUrl: roomTour(17) },
+  { slug: "gardenia", name: "Gardenia", block: "Sai Kuteera", desc: "Garden view room with a spacious front sit-out", price: 14999, photos: building3, sharedPhotos: true, tourUrl: roomTour(14) },
+  { slug: "begonia", name: "Begonia", block: "Sai Sundara · Ground Floor", desc: "Family room with two beds and estate views", price: 20000, photos: building3, sharedPhotos: true, tourUrl: roomTour(22) },
+  { slug: "bluebell", name: "Bluebell", block: "Sai Sundara · First Floor", desc: "Estate view room with balcony", price: 14999, photos: building3, sharedPhotos: true, tourUrl: roomTour(20) },
+];
+
+export const getRoom = (slug: string) => rooms.find((r) => r.slug === slug);
+
+// ---- Gallery --------------------------------------------------------------
+export type Photo = { src: string; alt: string };
+
+const resort = (n: number, alt: string): Photo => ({ src: webp("resort", [n])[0], alt });
+
+const aerialDusk = { src: drone[0], alt: "Villa Vaasa beside its private lake at dusk" };
+const aerialNight = { src: drone[1], alt: "The lit trail around the lake, seen from above at night" };
+const lakeBalcony = { src: "/img/rooms/buttercup/02.webp", alt: "Lake view from a room balcony" };
+const trailBalcony = { src: "/img/rooms/iris/05.webp", alt: "Balcony overlooking the lake and walking trail" };
+const pool = resort(4350, "Open-air swimming pool with sun loungers");
+const sculpture = resort(4702, "Garden sculpture among tropical plants");
+const savoury = resort(4719, "Savoury restaurant beside the pool");
+const lounge = { src: reception[1], alt: "Guest lounge and reception" };
+const play = resort(4380, "Little Vaasa children's play area");
+
+export const galleryGroups: { id: string; title: string; photos: Photo[] }[] = [
+  { id: "lake", title: "Lake & Aerial Views", photos: [aerialDusk, aerialNight, lakeBalcony, trailBalcony] },
+  {
+    id: "pool",
+    title: "Pool & Garden",
+    photos: [
+      pool,
+      resort(4332, "Loungers and umbrellas on the pool deck"),
+      resort(4341, "Swimming pool between the resort buildings"),
+      resort(4347, "Pool with the restaurant behind"),
+      resort(4353, "Pool deck facing the estate"),
+      resort(4338, "Poolside loungers under red umbrellas"),
+      resort(4365, "Pool with an open-air pavilion behind"),
+      sculpture,
+    ],
+  },
+  { id: "dining", title: "Dining & Lounge", photos: [savoury, lounge, { src: reception[0], alt: "Guest lounge with wide estate views" }] },
+  { id: "play", title: "Little Vaasa", photos: [play, resort(4383, "Swings and slides at Little Vaasa")] },
+  {
+    id: "estate",
+    title: "Estate & Buildings",
+    photos: [
+      { src: reception[2], alt: "Villa Vaasa reception building" },
+      { src: building3[17], alt: "Villa with lawn and stone path" },
+      { src: building3[16], alt: "Villa lawn beside the estate trees" },
+      { src: "/img/rooms/cosmos/05.webp", alt: "Guest rooms beside the garden path in the evening" },
+      resort(4395, "Estate harvest drying in the sun"),
+    ],
+  },
+  {
+    id: "rooms",
+    title: "Rooms",
+    photos: rooms.filter((r) => !r.sharedPhotos).map((r) => ({ src: r.photos[0], alt: `${r.name}, ${r.block}` })),
+  },
+];
+
+// Home page picks: the first is shown large.
+export const homeGallery = [aerialDusk, pool, lounge, savoury, lakeBalcony, play, sculpture, trailBalcony, aerialNight];
+
+// ---- Day Out package --------------------------------------------------------
+// From the client's Day Out sheet (21 Dec 2026). GST rate is as the client gave it: confirm with their CA.
+export const dayOut = {
+  hours: "10:00 AM – 6:00 PM",
+  poolHours: "10:00 AM – 5:00 PM",
+  // [particulars, adult, child 5-12]
+  tariff: [
+    ["Activities & Facilities", 1500, 1000],
+    ["Restaurant Cover Charge", 1000, 500],
+  ] as [string, number, number][],
+  gstRate: 0.18,
+  children: ["Children below 5 years: complimentary admission.", "Children above 12 years: full adult tariff."],
+  activities: [
+    { title: "Indoor Games", items: ["Chess", "Carrom", "Snooker", "Mini soccer"] },
+    { title: "Outdoor Games", items: ["Badminton", "Basketball"] },
+    { title: "Other Facilities", items: ["Swimming pool", "Bicycle rides", "Vaasa Lake & walking trail", "Vaasa Pavilion", "Little Vaasa"] },
+  ],
+  dining: "Choose from the Savoury à la carte menu against your restaurant cover charge. Orders above the cover charge are billed separately.",
+  dos: [
+    "Register at reception upon arrival.",
+    "Wear appropriate swimming attire.",
+    "Supervise children at all times.",
+    "Keep the property clean.",
+    "Respect the privacy of resident guests.",
+    "Handle recreational equipment responsibly.",
+    "Follow safety instructions from staff.",
+    "Keep to the Day Out timings.",
+  ],
+  donts: [
+    "No outside food, beverages or alcohol.",
+    "No swimming or fishing in Vaasa Lake.",
+    "No loud music or portable speakers.",
+    "No feeding or disturbing aquatic life.",
+    "No access to guest rooms or restricted areas.",
+    "No food, beverages or glassware inside the pool.",
+    "No smoking outside designated areas.",
+    "No damage to property or landscaping.",
+  ],
+  terms: [
+    "Admission is subject to resort occupancy and facility capacity.",
+    "Reservations are recommended on weekends and public holidays.",
+    "Common changing rooms are available.",
+    "Towels may be provided free or against a refundable deposit.",
+    "Activities depend on weather and operating conditions.",
+    "Any damage to resort property or equipment is chargeable.",
+    "Accommodation is not included in the package.",
+    "Management may end access for misconduct or breaking the guest guidelines.",
+    "Tariffs are exclusive of GST and subject to availability and seasonal changes.",
+  ],
+};
+
+// ---- Experiences ----------------------------------------------------------
+export const experiences = [
+  { name: "Reception & Guest Lounge", note: "Rich wooden finishes and lake-facing spaces for an unhurried welcome" },
+  { name: "Open-air Swimming Pool", note: "An expansive pool with sun loungers, umbrellas and a spacious deck" },
+  { name: "Savoury", note: "A bright, open restaurant serving fusion flavours beside pool and lake views" },
+  { name: "Spiritz Bar", note: "An open-air poolside and lakeside bar made for golden-hour conversations" },
+  { name: "Vaasa Lake & Pavilion", note: "Natural lakeside life and a peaceful pavilion overlooking the water" },
+  { name: "The Vaasa Trail", note: "An illuminated walking trail through vegetation around the private lake" },
+  { name: "Little Vaasa", note: "Swings, slides, seesaws and a trampoline for young adventurers" },
+  { name: "Rooms & Accommodation", note: "Bright, spacious interiors with warm wooden accents and comfortable seating" },
+];
+
+// ---- Facilities -----------------------------------------------------------
+export const facilities = [
+  { title: "Indoor Games", items: ["Chess", "Carrom", "Snooker", "Table tennis", "Mini soccer"] },
+  { title: "Outdoor Games", items: ["Shuttle badminton", "Basketball"] },
+  { title: "More to Enjoy", items: ["Swimming pool", "Bicycles", "Little Vaasa play area", "Bonfire (weather permitting)", "Savoury restaurant", "Spiritz Bar"] },
+];
+
+// ---- Guest rules ----------------------------------------------------------
+// From the client's policy text (20 Dec 2026). It named another resort, so the client must confirm it.
+export const policyGroups = [
+  {
+    title: "Arrival & Departure",
+    rules: [
+      ["Photo ID", "A valid government-issued photo ID is mandatory for all guests at check-in."],
+      ["Early Check-in & Late Check-out", "Both are subject to availability. Guaranteed early check-in may require pre-registration and advance payment."],
+      ["Special Requests", "Special room requests are subject to availability and cannot be guaranteed."],
+      ["Bills", "Digital bills are provided. Please ask if you would like a printed copy."],
+      ["Visitors", "Visitors must register at the front desk on arrival and may use only public areas such as the reception, restaurant and Spiritz Bar. Resort amenities are exclusively for registered guests."],
+      ["Drivers", "For drivers, only food and restroom facilities are available."],
+    ],
+  },
+  {
+    title: "Conduct & Safety",
+    rules: [
+      ["No Smoking", "Smoking is strictly prohibited in all indoor areas and guest rooms. Please use only designated smoking areas, if available."],
+      ["Children's Safety", "Children must not be left unattended at any time. They must remain under the supervision of a parent, guardian, or responsible adult."],
+      ["Outside Food & Beverages", "Outside food, beverages and alcohol are strictly prohibited. Please enjoy the food and drinks from our in-house outlets."],
+      ["Cooking in Rooms", "Cooking inside guest rooms is strictly prohibited. Only the kettle and refrigerator provided by the resort may be used."],
+      ["Fireworks", "Fireworks and inflammable items are strictly prohibited."],
+      ["Pets", "Pets are not allowed."],
+      ["Damage or Loss", "Charges apply for any missing or damaged room amenities."],
+    ],
+  },
+  {
+    title: "Dining & Outlets",
+    rules: [
+      ["Buffet Food in Guest Rooms", "Buffet food is not permitted to be carried to or consumed in guest rooms. Please enjoy buffet meals in the designated dining area."],
+      ["Outlet Operating Hours", "Food and beverage service is available only during each outlet's operating hours. Orders cannot be taken after the official closing time."],
+      ["Spiritz Bar Tables", "Table reservations are subject to availability. We recommend reserving in advance."],
+    ],
+  },
+  {
+    title: "Pool, Lake & Activities",
+    rules: [
+      ["Outdoor Activity Timings", "Morning: 9:00 AM to 12:00 PM. Evening: 4:00 PM to 7:00 PM."],
+      ["Swimming Pool Attire", "The pool may be used only by guests wearing appropriate swimming costumes. Regular clothing is not permitted in the pool."],
+      ["Lake-Side Cycling Safety", "Children are not permitted to ride bicycles along the lake-side area without the direct supervision of a parent, guardian, or designated adult guide."],
+      ["Use of Facilities", "Please follow all resort safety guidelines. The swimming pool, sports facilities, estate walk, cycling and other recreational activities are used entirely at the guest's own risk. Villa Vaasa shall not be liable for any loss, damage, injury or accident arising from their use."],
+    ],
+  },
+];
+
+export const natureAdvisory =
+  "Our resort is nestled amidst nature. You may occasionally encounter birds, frogs, insects, small rodents or other harmless wildlife. Please do not be alarmed. Respect the environment, avoid disturbing wildlife, and tell our team immediately if you need any help.";
+
+// Draft wording: have the client (and their adviser) review it before launch.
+export const privacySections = [
+  ["What we collect", "When you send a booking request, we collect your name, phone number, email, city, nationality, stay details, children's ages, any special requests and a copy of your identity document."],
+  ["Why we collect it", "We use these details to check availability, contact you, prepare your stay and identify our guests. We do not sell your details or use them for advertising."],
+  ["How it is handled", "Your request and ID are sent by email to our reservations team. This website does not store them. Our email service providers process the message for us and may keep a copy."],
+  ["Who can see it", "Only resort staff who handle reservations and check-in. We share details with the authorities only where the law requires it."],
+  ["How long we keep it", "Only as long as needed for your request, your stay and any records the law requires us to keep."],
+  ["Your choices", `You can ask to see, correct or delete your details, or withdraw your consent, by writing to ${resortEmail} or calling ${resortPhone}. If you prefer not to upload your ID online, call us to book instead.`],
+];
+
+export const faqs = [
+  ["Where is Villa Vaasa located?", `Villa Vaasa is in ${resortAddress}.`],
+  ["How far is Villa Vaasa from Bengaluru?", `${fromBengaluru}. Travel time varies with traffic and road works.`],
+  ["How do I book a room?", "Use the Book Now page to choose your room and dates and send a booking request. Our team will check availability and contact you to confirm. You can also call or WhatsApp us."],
+  ["What are the check-in and check-out times?", `Check-in is from ${CHECK_IN} and check-out is by ${CHECK_OUT}. Early check-in and late check-out depend on availability.`],
+  ["What ID do I need?", "Every guest must show a valid government-issued photo ID at check-in."],
+  ["Are pets allowed?", "No, pets are not allowed at the resort."],
+  ["Which mobile networks work at the resort?", "Airtel and Jio mobile networks are available."],
+  ["When is the Savoury restaurant open?", "Breakfast 8:00 AM to 10:00 AM, lunch 12:30 PM to 3:00 PM and dinner 7:00 PM to 10:15 PM. See the full menu on our Dining page."],
+  ["Can I visit for the day without staying?", "Yes. Our Day Out package (10:00 AM to 6:00 PM) includes activities, the pool and a restaurant cover charge. See the Day Out page for prices."],
+  ["Can I stay with children?", "Yes. Children are welcome, but they must remain under the direct supervision of a parent, guardian, or responsible adult."],
+  ["Is extra bedding available?", `Yes. Every room can accommodate one extra bed at ${inr(EXTRA_BED)} plus GST, subject to room suitability and availability.`],
+  ["Are outside food and alcohol allowed?", "Outside food and outside alcoholic beverages are not permitted. Please use the resort's in-house dining and beverage outlets."],
+  ["What are the pool rules?", "Guests may use the pool only while wearing appropriate swimming costumes."],
+];

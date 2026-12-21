@@ -1,0 +1,174 @@
+# CLAUDE.md: Villa Vaasa project brief
+
+Read this file first. It explains what we are building, why, what is done, and what is left.
+It deliberately contains no code. The code is in the repo.
+
+## 1. The project in one paragraph
+
+Villa Vaasa is a boutique resort in Chikkamagaluru (Chikmagalur), Karnataka, set in coffee estates
+beside a private lake. The owner needs (1) a royal, fast public website with room pages, gallery and
+360° tours, (2) online booking with payment, and (3) an owner dashboard. I (the developer) am building it
+as a fixed-price, one-time job that the client fully owns. Tagline: "A beautiful Vaasa for you."
+Brand line: "Hospitality with Heart." Staff greeting: "Namasthe, Shubh Vaasa".
+
+## 2. Business context (matters for decisions)
+
+- The client is also considering **Yanolja Cloud Solution India** (eZee Absolute PMS + booking engine +
+  OTA channel manager, subscription priced by room count). We are competing against it.
+- Our pitch: **one-time price, client owns code/design/data, no license fee to us, custom royal design,
+  low-cost changes later.** Do not claim to match their real-time OTA channel manager.
+- Agreed proposal: **₹1,25,000 one-time**, paid 50% / 50% (₹62,500 on Phase 2 completion, i.e. booking +
+  payment live; ₹62,500 on Phase 3 completion plus staff training; no advance), excluding GST.
+  **Target launch: first week of January 2027 (by about 7 Jan)**, assuming photos, room prices and
+  payment-gateway approval (KYC) are ready by about 23 Dec. 30 days free bug fixing, 2 design revision
+  rounds. **The developer personally trains the resort staff** (included in the price).
+- Client pays separately, at cost: hosting, domain, payment gateway fees, WhatsApp message fees, email
+  sending, and any future channel-manager subscription.
+- Developer constraint: solo developer, limited budget, working with Claude Pro (usage limits apply).
+  Prefer simple, low-maintenance solutions over clever ones.
+
+## 3. Hard honesty rules (do not over-promise in code, copy or docs)
+
+- **OTA sync (Booking.com, Airbnb, MakeMyTrip):** only certified connectivity partners get API access.
+  Phase 3 delivers **iCal calendar sync** as a best-effort double-booking guard (polls on an interval,
+  availability only, can still double-book in the gap). A certified channel manager is a separate add-on.
+- **Form C (foreign guests):** the system only collects data and exports it. The property files it.
+- **Guest ID documents are personal data.** Restrict access, follow India's DPDP Act principles, keep a
+  privacy notice, collect consent. The booking form emails IDs to the resort and stores nothing.
+- **Payments:** use Razorpay or Cashfree. Never handle card data. Verify payments server-side via webhooks.
+- Do not state GST rates, legal or tax facts as certain. Mark them "confirm with CA".
+- The current booking form is a **request**: it does not check availability or confirm rooms. Never
+  word it as a confirmed booking.
+
+## 4. Scope by phase
+
+Schedule: 21-27 Dec Phase 1; 28 Dec-3 Jan Phase 2; 4-7 Jan Phase 3, testing, staff training, launch.
+**If time runs short, protect in this order: website, booking + payment, basic dashboard (bookings,
+blocking, prices). Reports, document folder and iCal sync can follow after launch.**
+
+### Phase 1: Website, gallery and booking requests (CURRENT)
+Home, room pages with 360° tour, policies, FAQ, gallery, contact with map, booking request form by email.
+
+### Phase 2: Online booking and payment
+Live availability per room; weekday / weekend / holiday rates; extra bed ₹4,500 + GST; GST at checkout;
+UPI or card (advance or full); 10-15 min hold during payment; dates blocked after payment; WhatsApp and
+email confirmation; cancellation and refund rules.
+
+### Phase 3: Owner dashboard and sync
+Bookings, calendar, guest list; manual blocking; price setting; simple reports; check-in form and ID
+upload stored securely; Form C export; documents folder; staff roles; GST invoices; iCal sync; handover,
+user guide and staff training.
+
+## 5. Tech stack and project setup
+
+- Next.js 16.5.x (App Router), React 19, TypeScript, Tailwind CSS 4 (via `@tailwindcss/turbopack`), ESLint, npm.
+- `src/` directory, import alias `@/*`.
+- `next.config.ts` has `cacheComponents: true`, `partialPrefetching: true`, `reactCompiler: true`.
+  **Cache Components is strict**: reading dynamic values (current date, request data, random) during
+  render needs Suspense or client-side code. The booking form sets "today" in the browser for this reason.
+- `AGENTS.md` asks agents to read `node_modules/next/dist/docs/`. Do that only for an API you are unsure
+  about, and read only the one relevant guide. Do not scan `node_modules` or `.next`.
+- Hosting is not decided yet (Vercel or a VPS). Decide before Phase 2 (database + webhooks). Accounts
+  should be in the client's name.
+- Environment variables are listed in `.env.example`. Secrets live in `.env.local` (never committed).
+- Phase 2 will need: Postgres (Neon or Supabase), Razorpay or Cashfree, a WhatsApp provider. Email already
+  uses Resend (domain `villavaasa.com` verified; mailbox is Microsoft 365). Tell the developer running
+  costs before committing to a provider.
+
+## 6. Design direction: "Peacock royal"
+
+- Palette: Peacock Blue `#005F73`, Royal Sapphire `#0A2463`, Emerald Crest `#0A9396`,
+  Bronze `#CA6702`, Gold `#D4AF37`, Soft Ivory `#F8F9FA`. Theme tokens in `globals.css`.
+- Fonts: Cormorant Garamond (headings) and Jost (body), via `next/font`.
+- Client logo: header uses the emblem, footer the full logo, headings use the client's gold leaf divider.
+  On dark backgrounds the brown lettering is swapped for ivory (client to approve).
+- Feel: classic, royal, calm. Animated SVG peacock feathers in the hero, scroll-reveal, gentle hover lifts.
+  Respect `prefers-reduced-motion`. Keep animations CSS-only where possible.
+
+## 7. Performance rules (guests are often on slow mobile networks)
+
+- **Never ship original camera JPGs.** Originals (1.6 GB) live in `../villavaasa-originals`, outside the
+  project. `npm run images` turns them into ~1600px WebP files in `public/img/` and makes the logo files
+  and site icons. It skips files that already exist.
+- `next/image` with correct `sizes`, quality 60-75, `preload` only for the first photo on a page.
+  Phones get a portrait crop of the hero drone photo.
+- The 360° tour (Turiya iframe) loads **only after the visitor taps**. Keep it that way.
+- The Google map is lazy-loaded with an "Open in Google Maps" link below it.
+- Home page first load is about 430 KB on mobile. Keep it under about 1 MB.
+
+## 8. Where things live
+
+- `src/data/menu.ts`: the Savoury menu. `src/data/resort.ts`: **single source of truth** for rooms, tariffs, photos, gallery, experiences,
+  facilities, policies, FAQ, privacy text, contact details, check-in times. Change content here.
+- `scripts/optimize-images.mjs`: which original photo folder belongs to which room, and photo order.
+- `src/app/`: home, `rooms`, `rooms/[slug]`, `gallery`, `book`, `policies`, `faq`, `privacy`,
+  `api/booking` (booking request endpoint), sitemap, robots, not-found.
+- `src/components/`: `Shell` (header, footer), `MobileMenu`, `ui` (Title, Ornament), `Reveal`, `Feather`,
+  `TourFrame`, `PhotoGrid` (grid + full-screen viewer), `BookingForm`.
+- `src/lib/booking.ts` (form rules shared by browser and server), `src/lib/email.ts` (Resend emails).
+
+## 9. Resort facts
+
+13 rooms; every room takes **one extra bed at ₹4,500 + GST**. Tariffs (+ GST): Forget-Me-Not 14,000,
+Buttercup 14,000, Lavender 13,500, Sweet Pea 13,500 (RR Block); Magnolia 14,000, Cosmos 14,000,
+Peony 25,000, Oleander 14,000, Iris 25,000 (STR Block); Primrose 14,999, Gardenia 14,999 (Sai Kuteera);
+Begonia 20,000, Bluebell 14,999 (Sai Sundara). Matches the client's tariff sheet of 20 Dec 2026.
+Check-in 2:00 PM, check-out 12:00 PM. Phone and WhatsApp +91 99000 07479. Email reservations@villavaasa.com.
+About 246 km from Bengaluru (about 4½ hours via NH 75). The staff code of conduct is never for the public site.
+
+## 10. Photos
+
+- Originals: `Building 1/Room 1-5` (STR Block), `Building 2/Room 6-9` (RR Block), `Building 3` (18, mixed),
+  `Reception` (3), two drone shots, 12 loose resort photos, and the client's logo files.
+- **Folder numbers do not match room names.** Matched from door nameplates (20 Dec 2026): Room 5 = Magnolia,
+  Room 4 = Peony, Room 6 = Buttercup; Room 1 = Iris by elimination (two beds, two bathrooms). The mapping is
+  in `scripts/optimize-images.mjs`. Unconfirmed matches are in section 12.
+
+## 11. Status
+
+The project folder was lost on 21 Dec 2026 and rebuilt the same day from this brief and the originals.
+Done (Phase 1):
+- Home (hero, 360° tour, story, rooms, experiences, facilities, gallery, map, contact), 13 room pages,
+  `/rooms`, `/gallery` with photo viewer, policies (client's full policy list), FAQ, privacy notice, 404.
+- Booking request form (`/book`): room, dates, guests, contact, ID upload; emails the resort with the ID
+  attached and the guest a copy without it. Tested with a fake Resend only; **no real email sent yet**.
+- Logo, site icons, sitemap, robots, share image.
+- `/dining` (Savoury menu, 166 dishes, data in `src/data/menu.ts`) and `/day-out` (Day Out package, data in `resort.ts`).
+- 360° tour: each room page opens the tour at that room's own panorama (`#nodeN` links, all 13 rooms).
+  The client's final Turiya files (21 Dec 2026) have the same tour as Turiya's hosted copy; kept as a backup
+  in `../villavaasa-originals/360-tour/` (about 380 MB, 18,000 files, too big for the repo).
+
+## 12. Open items / questions for the developer or client
+
+1. Building 3 photos: which belong to Primrose, Gardenia, Begonia and Bluebell? Until then those pages say
+   the photos are representative.
+2. Photos to confirm: Room 7 (used for Forget-Me-Not) has a "Blue Bell" nameplate; Room 8 (used for Lavender)
+   has "Daisy"; Cosmos and Oleander (Rooms 2 and 3) may be swapped.
+3. Tariff unit ("per night"?), meal plan inclusions, GST treatment, and guests allowed per room (form allows up to 6 adults).
+4. The client's policy text named "Vismita County Resort" and "The Kalyani Bar". The site uses Villa Vaasa and
+   Spiritz Bar. Client must confirm all of it. Left out: "cottages are designed for double occupancy with one
+   King-size bed" (conflicts with the family rooms). "Not liable" wording should be checked by a lawyer.
+5. Privacy notice approval; how long emailed IDs are kept; who can open the reservations inbox.
+6. Facilities for each room (AC, TV, Wi-Fi, hot water).
+7. Food photos and a short video reel.
+8. The tour is hosted by Turiya: who pays for and maintains that hosting? If it ends, the backup copy can be hosted
+   on a static file host (needs a host that allows ~18,000 files). Turiya's tour also has panoramas titled "Daisy"
+   and "Blue Bell", which supports question 2.
+8a. Menu and Day Out prices state GST at 18%, as the client gave them: confirm with their CA. Day Out pool hours
+   (10 AM - 5 PM) differ from the stay guests' outdoor activity timings (9-12, 4-7): confirm both.
+9. Approve ivory logo lettering on dark backgrounds.
+10. Hosting and domain (client's accounts). `villavaasa.com` currently points to a Squarespace site; keep its
+    Microsoft 365 email records when switching. Set `NEXT_PUBLIC_SITE_URL` and the email variables on the host.
+11. What share of bookings come from OTAs today? (iCal versus a paid channel manager.)
+12. Is the developer registered for GST?
+
+## 13. Working agreements for Claude Code
+
+- Solo freelancer, budget-conscious. Explain trade-offs briefly. Flag costs.
+- Be direct. If a request will not work, or contradicts the honesty rules, say so before building.
+- Keep changes small and reviewable. Update **Status** and **Open items** when they change.
+- Content changes go in `src/data/resort.ts`. Do not hard-code room data in components.
+- Do not read `node_modules/` or `.next/`. Do not commit original photos or `.env` files.
+- **Commit and push regularly.** The project was lost once; work not in git is not safe.
+- Before any Phase 2 work, agree the database, payment gateway and hosting with the developer.
+- Test the booking flow thoroughly (double booking, failed payment, cancelled payment, expired hold).
