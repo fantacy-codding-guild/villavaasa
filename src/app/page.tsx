@@ -64,7 +64,7 @@ export default function Home() {
         </section>
 
         {/* VIRTUAL TOUR */}
-        <section id="tour" className="scroll-mt-16 bg-sapphire px-5 py-24 sm:px-10">
+        <section id="tour" className="scroll-mt-16 bg-gradient-to-b from-[#003a47] via-peacock to-[#003a47] px-5 py-24 sm:px-10">
           <Title light eyebrow="Step inside" title="Walk through Villa Vaasa" />
           <Reveal delay={150}><TourFrame /></Reveal>
         </section>
