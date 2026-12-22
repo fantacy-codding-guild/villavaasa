@@ -29,7 +29,7 @@ const webp = (folder: string, nums: number[]) => nums.map((n) => `/img/${folder}
 const roomPhotos = (slug: string, count: number) =>
   Array.from({ length: count }, (_, i) => `/img/rooms/${slug}/${String(i + 1).padStart(2, "0")}.webp`);
 
-// TODO: Building 3 photos are not split by room yet (Primrose, Gardenia, Begonia, Bluebell).
+// Building 3 = Sai Kuteera. The split by room is under "Sai Kuteera" below.
 const building3 = webp("building-3", [4582, 4594, 4597, 4603, 4606, 4609, 4612, 4627, 4633, 4639, 4645, 4651, 4669, 4675, 4678, 4684, 4687, 4690]);
 
 export const drone = ["/img/resort/dji_20261210183403_0015_d.webp", "/img/resort/dji_20261210183747_0019_d.webp"];
@@ -49,7 +49,7 @@ export const aboutClosing = "“A BEAUTIFUL VAASA FOR YOU”.";
 // Our branded tour: public/tour (npm run tour) plus Turiya's photo tiles through the /tour rewrite in next.config.ts.
 // NEXT_PUBLIC_TOUR_URL can point elsewhere (e.g. a full standalone copy). "#nodeN" opens one panorama.
 export const TOUR_URL = process.env.NEXT_PUBLIC_TOUR_URL || "/tour/index.html";
-const roomTour = (node: number) => `${TOUR_URL}#node${node}`;
+export const roomTour = (node: number) => `${TOUR_URL}#node${node}`;
 
 // ---- Rooms ----------------------------------------------------------------
 export type Room = {
@@ -59,9 +59,21 @@ export type Room = {
   desc: string;
   price: number; // + GST
   photos: string[];
-  sharedPhotos?: boolean; // photos are not of this exact room; the page says so
+  photoNote?: string; // shown under the photos, e.g. where some of them come from
   tourUrl?: string; // opens the 360° tour at this room's panorama
 };
+
+// ---- Sai Kuteera (client correction, 22 Dec 2026: all four rooms are in Sai Kuteera, as in the 360° tour) ----
+// Building 3 photos matched to rooms by comparing them with the tour's panoramas: 4582-4603 = Primrose
+// (bathroom 4606-4612), 4633 = Gardenia's bathroom. 4627 (Primrose or Gardenia) is left out. Gardenia,
+// Bluebell and Begonia have no ordinary photos, so their pictures are stills taken from their own panoramas
+// (img/rooms/<slug>/tour-N.webp). The villa's shared spaces close every Sai Kuteera room's photos.
+const b3 = (n: number) => `/img/building-3/dsc0${n}.webp`;
+const tourStills = (slug: string, count: number) => Array.from({ length: count }, (_, i) => `/img/rooms/${slug}/tour-${i + 1}.webp`);
+export const billiards = ["/img/sai-kuteera/billiards-1.webp", "/img/sai-kuteera/billiards-2.webp"];
+const saiShared = [b3(4645), b3(4639), b3(4675), b3(4669), billiards[0], b3(4687)];
+const saiNote = "The last photos show the spaces Sai Kuteera's guests share: living room, dining, kitchen, billiards & cards room and lawn.";
+const fromTourNote = `Room photos are taken from this room's 360° tour. ${saiNote}`;
 
 // Which photo folder belongs to which room is set in scripts/optimize-images.mjs.
 export const rooms: Room[] = [
@@ -74,10 +86,10 @@ export const rooms: Room[] = [
   { slug: "buttercup", name: "Buttercup", block: "RR Block", desc: "Lake view room with balcony", price: 14000, photos: roomPhotos("buttercup", 8), tourUrl: roomTour(41) },
   { slug: "lavender", name: "Lavender", block: "RR Block", desc: "Pool view room", price: 13500, photos: roomPhotos("lavender", 6), tourUrl: roomTour(48) },
   { slug: "sweet-pea", name: "Sweet Pea", block: "RR Block", desc: "Estate view room", price: 13500, photos: roomPhotos("sweet-pea", 7), tourUrl: roomTour(49) },
-  { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: building3, sharedPhotos: true, tourUrl: roomTour(17) },
-  { slug: "gardenia", name: "Gardenia", block: "Sai Kuteera", desc: "Garden view room with a spacious front sit-out", price: 14999, photos: building3, sharedPhotos: true, tourUrl: roomTour(14) },
-  { slug: "begonia", name: "Begonia", block: "Sai Sundara · Ground Floor", desc: "Family room with two beds and estate views", price: 20000, photos: building3, sharedPhotos: true, tourUrl: roomTour(22) },
-  { slug: "bluebell", name: "Bluebell", block: "Sai Sundara · First Floor", desc: "Estate view room with balcony", price: 14999, photos: building3, sharedPhotos: true, tourUrl: roomTour(20) },
+  { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: [b3(4582), b3(4597), b3(4594), b3(4603), b3(4609), b3(4606), b3(4612), ...saiShared], photoNote: saiNote, tourUrl: roomTour(17) },
+  { slug: "gardenia", name: "Gardenia", block: "Sai Kuteera", desc: "Garden view room with a spacious front sit-out", price: 14999, photos: [...tourStills("gardenia", 3), b3(4633), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(14) },
+  { slug: "begonia", name: "Begonia", block: "Sai Kuteera", desc: "Family room with two beds and coffee estate views", price: 20000, photos: [...tourStills("begonia", 4), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(22) },
+  { slug: "bluebell", name: "Bluebell", block: "Sai Kuteera", desc: "Coffee estate view room with private balcony", price: 14999, photos: [...tourStills("bluebell", 4), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(20) },
 ];
 
 export const getRoom = (slug: string) => rooms.find((r) => r.slug === slug);
@@ -116,6 +128,14 @@ export const galleryGroups: { id: string; title: string; photos: Photo[] }[] = [
   { id: "dining", title: "Dining & Lounge", photos: [savoury, lounge, { src: reception[0], alt: "Guest lounge with wide estate views" }] },
   { id: "play", title: "Little Vaasa", photos: [play, resort(4383, "Swings and slides at Little Vaasa")] },
   {
+    id: "games",
+    title: "Billiards & Cards Room",
+    photos: [
+      { src: billiards[0], alt: "Billiards table, card table and darts under a timber ceiling at Sai Kuteera" },
+      { src: billiards[1], alt: "Billiards & cards room with a carved mirror and lounge chairs" },
+    ],
+  },
+  {
     id: "estate",
     title: "Estate & Buildings",
     photos: [
@@ -129,7 +149,7 @@ export const galleryGroups: { id: string; title: string; photos: Photo[] }[] = [
   {
     id: "rooms",
     title: "Rooms",
-    photos: rooms.filter((r) => !r.sharedPhotos).map((r) => ({ src: r.photos[0], alt: `${r.name}, ${r.block}` })),
+    photos: rooms.map((r) => ({ src: r.photos[0], alt: `${r.name}, ${r.block}` })),
   },
 ];
 
@@ -188,7 +208,7 @@ export const dayOut = {
 };
 
 // ---- Experiences ----------------------------------------------------------
-export const experiences = [
+export const experiences: { name: string; note: string; tourNode?: number }[] = [
   { name: "Reception & Guest Lounge", note: "Rich wooden finishes and lake-facing spaces for an unhurried welcome" },
   { name: "Open-air Swimming Pool", note: "An expansive pool with sun loungers, umbrellas and a spacious deck" },
   { name: "Savoury", note: "A bright, open restaurant serving fusion flavours beside pool and lake views" },
@@ -196,12 +216,13 @@ export const experiences = [
   { name: "Vaasa Lake & Pavilion", note: "Natural lakeside life and a peaceful pavilion overlooking the water" },
   { name: "The Vaasa Trail", note: "An illuminated walking trail through vegetation around the private lake" },
   { name: "Little Vaasa", note: "Swings, slides, seesaws and a trampoline for young adventurers" },
+  { name: "Billiards & Cards Room", note: "A billiards (snooker) table, card table and darts under a timber ceiling at Sai Kuteera", tourNode: 19 },
   { name: "Rooms & Accommodation", note: "Bright, spacious interiors with warm wooden accents and comfortable seating" },
 ];
 
 // ---- Facilities -----------------------------------------------------------
 export const facilities = [
-  { title: "Indoor Games", items: ["Chess", "Carrom", "Snooker", "Table tennis", "Mini soccer"] },
+  { title: "Indoor Games", items: ["Billiards & snooker room", "Cards & darts", "Chess", "Carrom", "Table tennis", "Mini soccer"] },
   { title: "Outdoor Games", items: ["Shuttle badminton", "Basketball"] },
   { title: "More to Enjoy", items: ["Swimming pool", "Bicycles", "Little Vaasa play area", "Bonfire (weather permitting)", "Savoury restaurant", "Spiritz Bar"] },
 ];

@@ -46,11 +46,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
 
           <div className="mt-10">
             <PhotoGrid featureFirst photos={room.photos.map((src, i) => ({ src, alt: `${room.name}, photo ${i + 1}` }))} />
-            {room.sharedPhotos && (
-              <p className="mt-4 text-center text-sm text-sapphire/75">
-                Representative photos of the resort&apos;s villas. Ask us on WhatsApp for photos of this exact room.
-              </p>
-            )}
+            {room.photoNote && <p className="mt-4 text-center text-sm text-sapphire/75">{room.photoNote}</p>}
           </div>
 
           <div className="mt-12 grid gap-8 md:grid-cols-[1fr_320px]">

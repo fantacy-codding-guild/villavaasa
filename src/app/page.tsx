@@ -26,6 +26,7 @@ import {
   resortPhoneHref,
   resortWhatsAppUrl,
   rooms,
+  roomTour,
 } from "@/data/resort";
 
 // Phones get a portrait crop; the wide drone photo would be blurry when stretched to fit.
@@ -108,6 +109,11 @@ export default function Home() {
                 <div className="h-full rounded-xl border border-gold/40 bg-peacock/30 p-6 transition duration-500 hover:border-gold hover:bg-peacock/60">
                   <h3 className="font-serif text-xl text-gold">{e.name}</h3>
                   <p className="mt-2 text-sm text-ivory/80">{e.note}</p>
+                  {e.tourNode && (
+                    <a href={roomTour(e.tourNode)} target="_blank" rel="noopener" className="mt-3 inline-block text-sm text-gold underline-offset-4 hover:underline">
+                      See it in 360° →
+                    </a>
+                  )}
                 </div>
               </Reveal>
             ))}
