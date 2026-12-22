@@ -63,11 +63,12 @@ export type Room = {
   tourUrl?: string; // opens the 360° tour at this room's panorama
 };
 
-// ---- Sai Kuteera (client correction, 22 Dec 2026: all four rooms are in Sai Kuteera, as in the 360° tour) ----
+// ---- Sai Kuteera and Sai Sundara (the 360° tour files all four rooms under Sai Kuteera; the client says Begonia and Bluebell are Sai Sundara) ----
 // Building 3 photos matched to rooms by comparing them with the tour's panoramas: 4582-4603 = Primrose
 // (bathroom 4606-4612), 4633 = Gardenia's bathroom. 4627 (Primrose or Gardenia) is left out. Gardenia,
 // Bluebell and Begonia have no ordinary photos, so their pictures are stills taken from their own panoramas
-// (img/rooms/<slug>/tour-N.webp). The villa's shared spaces close every Sai Kuteera room's photos.
+// (img/rooms/<slug>/tour-N.webp). The villa's shared spaces close Primrose's and Gardenia's photos.
+// Begonia and Bluebell are in Sai Sundara (client, 23 Dec 2026), so they show only their own room.
 const b3 = (n: number) => `/img/building-3/dsc0${n}.webp`;
 const tourStills = (slug: string, count: number) => Array.from({ length: count }, (_, i) => `/img/rooms/${slug}/tour-${i + 1}.webp`);
 export const billiards = ["/img/sai-kuteera/billiards-1.webp", "/img/sai-kuteera/billiards-2.webp"];
@@ -75,6 +76,7 @@ export const billiards = ["/img/sai-kuteera/billiards-1.webp", "/img/sai-kuteera
 const saiShared = [b3(4645), b3(4651), b3(4639), b3(4675), b3(4669), billiards[0], b3(4687)];
 const saiNote = "The last photos show the spaces Sai Kuteera's guests share: living room, dining, kitchen, billiards & cards room and lawn.";
 const fromTourNote = `Room photos are taken from this room's 360° tour. ${saiNote}`;
+const ownTourNote = "These photos are taken from this room's 360° tour.";
 
 // Which photo folder belongs to which room is set in scripts/optimize-images.mjs.
 export const rooms: Room[] = [
@@ -89,8 +91,8 @@ export const rooms: Room[] = [
   { slug: "sweet-pea", name: "Sweet Pea", block: "RR Block", desc: "Estate view room", price: 13500, photos: roomPhotos("sweet-pea", 7), tourUrl: roomTour(49) },
   { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: [b3(4582), b3(4597), b3(4594), b3(4603), b3(4609), b3(4606), ...saiShared], photoNote: saiNote, tourUrl: roomTour(17) },
   { slug: "gardenia", name: "Gardenia", block: "Sai Kuteera", desc: "Garden view room with a spacious front sit-out", price: 14999, photos: [...tourStills("gardenia", 3), b3(4633), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(14) },
-  { slug: "begonia", name: "Begonia", block: "Sai Kuteera", desc: "Family room with two beds and coffee estate views", price: 20000, photos: [...tourStills("begonia", 4), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(22) },
-  { slug: "bluebell", name: "Bluebell", block: "Sai Kuteera", desc: "Coffee estate view room with private balcony", price: 14999, photos: [...tourStills("bluebell", 4), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(20) },
+  { slug: "begonia", name: "Begonia", block: "Sai Sundara · Ground Floor", desc: "Family room with two beds and coffee estate views", price: 20000, photos: tourStills("begonia", 5), photoNote: ownTourNote, tourUrl: roomTour(22) },
+  { slug: "bluebell", name: "Bluebell", block: "Sai Sundara · First Floor", desc: "Coffee estate view room with private balcony", price: 14999, photos: tourStills("bluebell", 5), photoNote: ownTourNote, tourUrl: roomTour(20) },
 ];
 
 export const getRoom = (slug: string) => rooms.find((r) => r.slug === slug);

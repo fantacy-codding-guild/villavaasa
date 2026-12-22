@@ -119,8 +119,8 @@ user guide and staff training.
 
 13 rooms; every room takes **one extra bed at ₹4,500 + GST**. Tariffs (+ GST): Forget-Me-Not 14,000,
 Buttercup 14,000, Lavender 13,500, Sweet Pea 13,500 (RR Block); Magnolia 14,000, Cosmos 14,000,
-Peony 25,000, Oleander 14,000, Iris 25,000 (STR Block); Primrose 14,999, Gardenia 14,999, Begonia 20,000, Bluebell 14,999 (all four in Sai Kuteera, as in the
-360° tour; client correction 22 Dec 2026). Matches the client's tariff sheet of 20 Dec 2026.
+Peony 25,000, Oleander 14,000, Iris 25,000 (STR Block); Primrose 14,999, Gardenia 14,999 (Sai Kuteera); Begonia 20,000, Bluebell 14,999 (Sai Sundara, client 23 Dec 2026,
+although the 360° tour lists them under Sai Kuteera). Matches the client's tariff sheet of 20 Dec 2026.
 Check-in 2:00 PM, check-out 12:00 PM. Phone and WhatsApp +91 88612 46496 (changed 22 Dec 2026). Address: Jodhal, Chikkamagaluru 577130 Karnataka. Email reservations@villavaasa.com.
 About 246 km from Bengaluru (about 4½ hours via NH 75). The staff code of conduct is never for the public site.
 
@@ -147,7 +147,7 @@ Done (Phase 1):
   The client's final Turiya files (21 Dec 2026) have the same tour as Turiya's hosted copy; kept as a backup
   in `../villavaasa-originals/360-tour/` (about 380 MB, 18,000 files, too big for the repo).
 - Branded tour (22 Dec 2026): `npm run tour` writes the changed tour files (~2 MB) to `public/tour/`: peacock
-  palette, Villa Vaasa logos and links, the tour's white-label switch on (no tour-maker logo or link anywhere a
+  palette, Villa Vaasa logos and links (the start screen's bottom logo is the navbar logo), the tour's white-label switch on (no tour-maker logo or link anywhere a
   visitor can see), no tour-maker analytics, and no second start screen inside the site. The site serves
   `/tour/index.html`; the photo tiles still come from Turiya's server through the `/tour` fallback rewrite in
   `next.config.ts` (proxied by Vercel, so it counts toward Vercel bandwidth). `--full` also writes a complete
@@ -157,7 +157,8 @@ Done (Phase 1):
 ## 12. Open items / questions for the developer or client
 
 1. Sai Kuteera photos (22 Dec 2026): Building 3 = Primrose (room + bathroom) and Gardenia's bathroom, matched against
-   the tour. Gardenia, Begonia and Bluebell use stills taken from their own panoramas (the page says so). Real photos
+   the tour. Gardenia, Begonia and Bluebell use stills taken from their own panoramas (the page says so); only the two
+   Sai Kuteera rooms also show Sai Kuteera's shared spaces. Real photos
    of those three rooms would be better. The Billiards & Cards room (tour node19) is in experiences and the gallery.
 2. Photos to confirm: Room 7 (used for Forget-Me-Not) has a "Blue Bell" nameplate; Room 8 (used for Lavender)
    has "Daisy"; Cosmos and Oleander (Rooms 2 and 3) may be swapped.

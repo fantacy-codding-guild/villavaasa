@@ -17,7 +17,7 @@ export default function RoomsPage() {
       <main className="bg-gradient-to-b from-ivory to-peacock/10 px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Stay" title="Rooms & Villas" />
         <p className="mx-auto max-w-2xl text-center text-sapphire/75">
-          Explore all {rooms.length} rooms across the RR Block, STR Block and Sai Kuteera.
+          Explore all {rooms.length} rooms across the RR Block, STR Block, Sai Kuteera and Sai Sundara.
         </p>
 
         <div className="mx-auto mt-12 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">

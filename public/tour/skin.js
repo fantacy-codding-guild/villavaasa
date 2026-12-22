@@ -18593,7 +18593,7 @@ function pano2vrSkin(player,base) {
 		el=me._turiya=document.createElement('div');
 		els=me._turiya__img=document.createElement('img');
 		els.className='ggskin ggskin_svg';
-		me._turiya__img.setAttribute('src',basePath + 'images/villavaasa-badge.svg');
+		me._turiya__img.setAttribute('src',basePath + 'images/villavaasa-logo.svg');
 		hs ='';
 		hs += 'position: absolute;top: 0px;left: 0px;width: 100%;height: 100%;-webkit-user-drag:none;pointer-events:none;;';
 		els.setAttribute('style', hs);
@@ -18609,11 +18609,11 @@ function pano2vrSkin(player,base) {
 		hs ='';
 		hs+='bottom : 20px;';
 		hs+='cursor : pointer;';
-		hs+='height : 46px;';
-		hs+='left : calc(50% - ((150px + 0px) / 2) + 0px);';
+		hs+='height : 80px;';
+		hs+='left : calc(50% - ((114px + 0px) / 2) + 0px);';
 		hs+='position : absolute;';
 		hs+='visibility : inherit;';
-		hs+='width : 150px;';
+		hs+='width : 114px;';
 		hs+='pointer-events:auto;';
 		el.setAttribute('style',hs);
 		el.style.transformOrigin='50% 50%';
@@ -18644,11 +18644,11 @@ function pano2vrSkin(player,base) {
 				me._turiya.ggCurrentLogicStatePosition = newLogicStatePosition;
 				me._turiya.style.transition='left 500ms ease 0ms, bottom 500ms ease 0ms, opacity 1000ms ease 0ms';
 				if (me._turiya.ggCurrentLogicStatePosition == 0) {
-					me._turiya.style.left = 'calc(50% - (150px / 2))';
+					me._turiya.style.left = 'calc(50% - (114px / 2))';
 					me._turiya.style.bottom='-100px';
 				}
 				else {
-					me._turiya.style.left='calc(50% - ((150px + 0px) / 2) + 0px)';
+					me._turiya.style.left='calc(50% - ((114px + 0px) / 2) + 0px)';
 					me._turiya.style.bottom='20px';
 				}
 			}

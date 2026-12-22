@@ -52,7 +52,15 @@ patch("skin.js", [
   ["#f6f3e7", "#F8F9FA"], // pop-up background → soft ivory
   ["rgb(86 86 86 \\/ 88%)", "linear-gradient(135deg, rgb(10 36 99 \\/ 94%), rgb(0 95 115 \\/ 90%) 55%, rgb(10 147 150 \\/ 86%))"], // grey start screen
   ['player.openUrl("https:\\/\\/www.turiya.co\\/","_blank");', 'player.openUrl("https:\\/\\/villavaasa.com\\/","_blank");'], // logo link
-  ["images/turiya.svg", "images/villavaasa-badge.svg"],
+  ["images/turiya.svg", "images/villavaasa-logo.svg"],
+  // The tour maker's 150 x 46 logo slot at the bottom of the start screen becomes 114 x 80, the shape of the
+  // stacked Villa Vaasa logo (the same file as the site's navbar).
+  [
+    /hs\+='height : 46px;';(\s+)hs\+='left : calc\(50% - \(\(150px \+ 0px\) \/ 2\) \+ 0px\);';(\s+hs\+='position : absolute;';\s+hs\+='visibility : inherit;';\s+)hs\+='width : 150px;';/,
+    "hs+='height : 80px;';$1hs+='left : calc(50% - ((114px + 0px) / 2) + 0px);';$2hs+='width : 114px;';",
+  ],
+  ["me._turiya.style.left = 'calc(50% - (150px / 2))';", "me._turiya.style.left = 'calc(50% - (114px / 2))';"],
+  ["me._turiya.style.left='calc(50% - ((150px + 0px) / 2) + 0px)';", "me._turiya.style.left='calc(50% - ((114px + 0px) / 2) + 0px)';"],
 ]);
 
 patch("pano.xml", [
@@ -106,19 +114,12 @@ write(
     .toBuffer(),
 );
 
-// Badge in place of the tour maker's logo (a 150 x 46 slot): emblem + "VILLA VAASA" in ivory and gold.
-const mark = await sharp(fromHere("../public/img/logo-mark-light.webp")).resize({ height: 120 }).png().toBuffer();
-const markWidth = (await sharp(mark).metadata()).width;
-const words = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${450 - markWidth - 12}" height="138">
-  <text x="0" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="5" fill="#F8F9FA">VILLA <tspan fill="#D4AF37">VAASA</tspan></text>
-</svg>`);
-const badge = await sharp({ create: { width: 450, height: 138, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-  .composite([{ input: mark, left: 0, top: 9 }, { input: words, left: markWidth + 12, top: 0 }])
-  .png()
-  .toBuffer();
+// Bottom of the start screen, in place of the tour maker's logo: the navbar logo (emblem over "VILLA VAASA").
+const navLogo = await sharp(fromHere("../public/img/logo-light.webp")).resize({ width: 342 }).png().toBuffer();
+const navLogoSize = await sharp(navLogo).metadata();
 write(
-  "images/villavaasa-badge.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 138"><image width="450" height="138" href="data:image/png;base64,${badge.toString("base64")}"/></svg>`,
+  "images/villavaasa-logo.svg",
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${navLogoSize.width} ${navLogoSize.height}"><image width="${navLogoSize.width}" height="${navLogoSize.height}" href="data:image/png;base64,${navLogo.toString("base64")}"/></svg>`,
 );
 if (full) for (const file of ["images/turiya.png", "images/turiya.svg"]) rmSync(join(outs[1], file), { force: true });
 console.log(`Branded tour files written to ${outs.join(" and ")}`);
