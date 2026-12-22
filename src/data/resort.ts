@@ -52,12 +52,17 @@ export const TOUR_URL = process.env.NEXT_PUBLIC_TOUR_URL || "/tour/index.html";
 export const roomTour = (node: number) => `${TOUR_URL}#node${node}`;
 
 // ---- Rooms ----------------------------------------------------------------
+export type RoomType = "Deluxe" | "Superior" | "Premium";
 export type Room = {
   slug: string;
   name: string;
+  type: RoomType; // as in the client's Rooms & Tariffs brochure (23 Dec 2026)
   block: string;
-  desc: string;
-  price: number; // + GST
+  desc: string; // the room's view or highlight, from the brochure
+  guests: number;
+  beds: string;
+  bath: string;
+  price: number; // + GST, breakfast included
   photos: string[];
   photoNote?: string; // shown under the photos, e.g. where some of them come from
   tourUrl?: string; // opens the 360° tour at this room's panorama
@@ -80,22 +85,29 @@ const ownTourNote = "These photos are taken from this room's 360° tour.";
 
 // Which photo folder belongs to which room is set in scripts/optimize-images.mjs.
 export const rooms: Room[] = [
-  { slug: "magnolia", name: "Magnolia", block: "STR Block · Ground Floor", desc: "Lake & nature view room with balcony", price: 14000, photos: roomPhotos("magnolia", 4), tourUrl: roomTour(58) },
-  { slug: "cosmos", name: "Cosmos", block: "STR Block · First Floor", desc: "Lake view room with balcony", price: 14000, photos: roomPhotos("cosmos", 6), tourUrl: roomTour(55) },
-  { slug: "peony", name: "Peony", block: "STR Block · First Floor", desc: "Spacious family room with two double beds, two bathrooms, balcony, and estate & lake views", price: 25000, photos: roomPhotos("peony", 7), tourUrl: roomTour(56) },
-  { slug: "oleander", name: "Oleander", block: "STR Block · Second Floor", desc: "Lake & estate view room with balcony", price: 14000, photos: roomPhotos("oleander", 7), tourUrl: roomTour(29) },
-  { slug: "iris", name: "Iris", block: "STR Block · Second Floor", desc: "Spacious family room with two double beds, two bathrooms, balcony, and estate & nature views", price: 25000, photos: roomPhotos("iris", 10), tourUrl: roomTour(32) },
-  { slug: "forget-me-not", name: "Forget-Me-Not", block: "RR Block", desc: "Pool & lake view room with balcony", price: 14000, photos: roomPhotos("forget-me-not", 7), tourUrl: roomTour(45) },
-  { slug: "buttercup", name: "Buttercup", block: "RR Block", desc: "Lake view room with balcony", price: 14000, photos: roomPhotos("buttercup", 8), tourUrl: roomTour(41) },
-  { slug: "lavender", name: "Lavender", block: "RR Block", desc: "Pool view room", price: 13500, photos: roomPhotos("lavender", 6), tourUrl: roomTour(48) },
-  { slug: "sweet-pea", name: "Sweet Pea", block: "RR Block", desc: "Estate view room", price: 13500, photos: roomPhotos("sweet-pea", 7), tourUrl: roomTour(49) },
-  { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: [b3(4582), b3(4597), b3(4594), b3(4603), b3(4609), b3(4606), ...saiShared], photoNote: saiNote, tourUrl: roomTour(17) },
-  { slug: "gardenia", name: "Gardenia", block: "Sai Kuteera", desc: "Garden view room with a spacious front sit-out", price: 14999, photos: [...tourStills("gardenia", 3), b3(4633), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(14) },
-  { slug: "begonia", name: "Begonia", block: "Sai Sundara · Ground Floor", desc: "Family room with two beds and coffee estate views", price: 20000, photos: tourStills("begonia", 5), photoNote: ownTourNote, tourUrl: roomTour(22) },
-  { slug: "bluebell", name: "Bluebell", block: "Sai Sundara · First Floor", desc: "Coffee estate view room with private balcony", price: 14999, photos: tourStills("bluebell", 5), photoNote: ownTourNote, tourUrl: roomTour(20) },
+  { slug: "magnolia", name: "Magnolia", type: "Superior", block: "STR Block · Ground Floor", desc: "Balcony with lake and estate views", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 12000, photos: roomPhotos("magnolia", 4), tourUrl: roomTour(58) },
+  { slug: "cosmos", name: "Cosmos", type: "Superior", block: "STR Block · First Floor", desc: "Balcony with lake view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 12000, photos: roomPhotos("cosmos", 6), tourUrl: roomTour(55) },
+  { slug: "peony", name: "Peony", type: "Superior", block: "STR Block · First Floor", desc: "Balcony with lake and estate views", guests: 4, beds: "2 king-size beds", bath: "2 bathrooms", price: 20000, photos: roomPhotos("peony", 7), tourUrl: roomTour(56) },
+  { slug: "oleander", name: "Oleander", type: "Superior", block: "STR Block · Second Floor", desc: "Balcony with lake and estate views", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 12000, photos: roomPhotos("oleander", 7), tourUrl: roomTour(29) },
+  { slug: "iris", name: "Iris", type: "Superior", block: "STR Block · Second Floor", desc: "Balcony with lake and estate views", guests: 4, beds: "2 king-size beds", bath: "2 bathrooms", price: 20000, photos: roomPhotos("iris", 10), tourUrl: roomTour(32) },
+  { slug: "forget-me-not", name: "Forget-Me-Not", type: "Premium", block: "RR Block", desc: "Private balcony with lake view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 14000, photos: roomPhotos("forget-me-not", 7), tourUrl: roomTour(45) },
+  { slug: "buttercup", name: "Buttercup", type: "Premium", block: "RR Block", desc: "Private balcony with lake view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 14000, photos: roomPhotos("buttercup", 8), tourUrl: roomTour(41) },
+  { slug: "lavender", name: "Lavender", type: "Superior", block: "RR Block", desc: "Swimming pool view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 12000, photos: roomPhotos("lavender", 6), tourUrl: roomTour(48) },
+  { slug: "sweet-pea", name: "Sweet Pea", type: "Superior", block: "RR Block", desc: "Estate view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 12000, photos: roomPhotos("sweet-pea", 7), tourUrl: roomTour(49) },
+  { slug: "primrose", name: "Primrose", type: "Premium", block: "Sai Kuteera", desc: "Living and dining area with estate view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 14000, photos: [b3(4582), b3(4597), b3(4594), b3(4603), b3(4609), b3(4606), ...saiShared], photoNote: saiNote, tourUrl: roomTour(17) },
+  { slug: "gardenia", name: "Gardenia", type: "Premium", block: "Sai Kuteera", desc: "Living and dining area with garden view", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 14000, photos: [...tourStills("gardenia", 3), b3(4633), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(14) },
+  { slug: "begonia", name: "Begonia", type: "Deluxe", block: "Sai Sundara · Ground Floor", desc: "Family room with coffee estate views", guests: 4, beds: "2 queen-size beds", bath: "1 bathroom", price: 15000, photos: tourStills("begonia", 5), photoNote: ownTourNote, tourUrl: roomTour(22) },
+  { slug: "bluebell", name: "Bluebell", type: "Premium", block: "Sai Sundara · First Floor", desc: "Living and dining area and a private balcony facing the courtyard", guests: 2, beds: "1 king-size bed", bath: "Attached bathroom", price: 14000, photos: tourStills("bluebell", 5), photoNote: ownTourNote, tourUrl: roomTour(20) },
 ];
 
 export const getRoom = (slug: string) => rooms.find((r) => r.slug === slug);
+export const BREAKFAST = "Breakfast included";
+// The brochure's room types, in its order, with its line for each.
+export const roomTypes: { type: RoomType; note: string }[] = [
+  { type: "Deluxe", note: "Accommodation for four guests." },
+  { type: "Superior", note: "Spacious rooms for four guests, and rooms for two with lake, pool or estate views." },
+  { type: "Premium", note: "Accommodation for two guests, with private balconies or a shared living and dining area." },
+];
 
 // ---- Gallery --------------------------------------------------------------
 export type Photo = { src: string; alt: string };

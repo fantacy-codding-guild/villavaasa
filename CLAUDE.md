@@ -117,10 +117,14 @@ user guide and staff training.
 
 ## 9. Resort facts
 
-13 rooms; every room takes **one extra bed at ₹4,500 + GST**. Tariffs (+ GST): Forget-Me-Not 14,000,
-Buttercup 14,000, Lavender 13,500, Sweet Pea 13,500 (RR Block); Magnolia 14,000, Cosmos 14,000,
-Peony 25,000, Oleander 14,000, Iris 25,000 (STR Block); Primrose 14,999, Gardenia 14,999 (Sai Kuteera); Begonia 20,000, Bluebell 14,999 (Sai Sundara, client 23 Dec 2026,
-although the 360° tour lists them under Sai Kuteera). Matches the client's tariff sheet of 20 Dec 2026.
+13 rooms; every room takes **one extra bed at ₹4,500 + GST**. Tariffs (+ GST, **breakfast included**) from the client's
+Rooms & Tariffs brochure of 23 Dec 2026 (marked final; original in `../villavaasa-originals/`):
+Deluxe: Begonia 15,000 (4 guests, 2 queen beds, 1 bathroom). Superior: Peony, Iris 20,000 (4 guests, 2 king beds,
+2 bathrooms, lake and estate balcony); Magnolia, Oleander, Cosmos, Lavender, Sweet Pea 12,000 (2 guests, 1 king bed).
+Premium: Forget-Me-Not, Buttercup, Primrose, Gardenia, Bluebell 14,000 (2 guests, 1 king bed).
+Blocks: Magnolia, Cosmos, Peony, Oleander, Iris (STR Block); Forget-Me-Not, Buttercup, Lavender, Sweet Pea (RR Block);
+Primrose, Gardenia (Sai Kuteera); Begonia, Bluebell (Sai Sundara, client 23 Dec 2026, although the 360° tour lists
+them under Sai Kuteera). `npm run tour` copies the prices from `resort.ts` into the tour's room pop-ups.
 Check-in 2:00 PM, check-out 12:00 PM. Phone and WhatsApp +91 88612 46496 (changed 22 Dec 2026). Address: Jodhal, Chikkamagaluru 577130 Karnataka. Email reservations@villavaasa.com.
 About 246 km from Bengaluru (about 4½ hours via NH 75). The staff code of conduct is never for the public site.
 
@@ -162,7 +166,8 @@ Done (Phase 1):
    of those three rooms would be better. The Billiards & Cards room (tour node19) is in experiences and the gallery.
 2. Photos to confirm: Room 7 (used for Forget-Me-Not) has a "Blue Bell" nameplate; Room 8 (used for Lavender)
    has "Daisy"; Cosmos and Oleander (Rooms 2 and 3) may be swapped.
-3. Tariff unit ("per night"?), meal plan inclusions, GST treatment, and guests allowed per room (form allows up to 6 adults).
+3. Tariff unit ("per night"?) and GST treatment. Breakfast is included and guests per room are 2 or 4 (brochure), but the
+   booking form still allows up to 6 adults: confirm whether the extra bed allows one more guest.
 4. The client's policy text named "Vismita County Resort" and "The Kalyani Bar". The site uses Villa Vaasa and
    Spiritz Bar. Client must confirm all of it. Left out: "cottages are designed for double occupancy with one
    King-size bed" (conflicts with the family rooms). "Not liable" wording should be checked by a lawyer.

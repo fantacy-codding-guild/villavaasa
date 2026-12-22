@@ -6,10 +6,12 @@
 // `npm run tour -- --full` also writes a complete standalone copy to ../villavaasa-originals/360-tour/site.
 // Changes: peacock palette instead of brown and grey, ivory logo on the start screen, Villa Vaasa logo and link
 // in place of the tour maker's (menu, start screen, right-click menu), and no Turiya start screen when the tour
-// is opened inside the website (the site has its own).
+// is opened inside the website (the site has its own). Room prices in the tour's pop-ups come from
+// src/data/resort.ts, so the tour and the website always show the same tariff.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
+import { rooms } from "../src/data/resort.ts";
 
 const fromHere = (path) => decodeURIComponent(new URL(path, import.meta.url).pathname).replace(/^\/(\w:)/, "$1");
 const root = fromHere("../../villavaasa-originals/360-tour/");
@@ -63,7 +65,9 @@ patch("skin.js", [
   ["me._turiya.style.left='calc(50% - ((150px + 0px) / 2) + 0px)';", "me._turiya.style.left='calc(50% - ((114px + 0px) / 2) + 0px)';"],
 ]);
 
+const rupees = (n) => `₹${n.toLocaleString("en-IN")} + GST`;
 patch("pano.xml", [
+  ...rooms.map((room) => [new RegExp(`(title="${room.name}" description="[^"]*?)₹[\\d,]+ \\+ GST`), `$1${rupees(room.price)}`]),
   ['<menulink text="Created By TURIYA" url="https://turiya.co/"/>', '<menulink text="Villa Vaasa" url="https://villavaasa.com/"/>'],
   ['comment="https://www.turiya.co/360/VillaVaasa/" author="Turiya Avastha"', 'comment="https://villavaasa.com/" author="Villa Vaasa"'],
 ]);
