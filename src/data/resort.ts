@@ -71,7 +71,8 @@ export type Room = {
 const b3 = (n: number) => `/img/building-3/dsc0${n}.webp`;
 const tourStills = (slug: string, count: number) => Array.from({ length: count }, (_, i) => `/img/rooms/${slug}/tour-${i + 1}.webp`);
 export const billiards = ["/img/sai-kuteera/billiards-1.webp", "/img/sai-kuteera/billiards-2.webp"];
-const saiShared = [b3(4645), b3(4639), b3(4675), b3(4669), billiards[0], b3(4687)];
+// 7 shared photos: with a large first photo and two per row, every room's grid ends on a full row.
+const saiShared = [b3(4645), b3(4651), b3(4639), b3(4675), b3(4669), billiards[0], b3(4687)];
 const saiNote = "The last photos show the spaces Sai Kuteera's guests share: living room, dining, kitchen, billiards & cards room and lawn.";
 const fromTourNote = `Room photos are taken from this room's 360° tour. ${saiNote}`;
 
@@ -86,7 +87,7 @@ export const rooms: Room[] = [
   { slug: "buttercup", name: "Buttercup", block: "RR Block", desc: "Lake view room with balcony", price: 14000, photos: roomPhotos("buttercup", 8), tourUrl: roomTour(41) },
   { slug: "lavender", name: "Lavender", block: "RR Block", desc: "Pool view room", price: 13500, photos: roomPhotos("lavender", 6), tourUrl: roomTour(48) },
   { slug: "sweet-pea", name: "Sweet Pea", block: "RR Block", desc: "Estate view room", price: 13500, photos: roomPhotos("sweet-pea", 7), tourUrl: roomTour(49) },
-  { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: [b3(4582), b3(4597), b3(4594), b3(4603), b3(4609), b3(4606), b3(4612), ...saiShared], photoNote: saiNote, tourUrl: roomTour(17) },
+  { slug: "primrose", name: "Primrose", block: "Sai Kuteera", desc: "Estate view room with a spacious front sit-out", price: 14999, photos: [b3(4582), b3(4597), b3(4594), b3(4603), b3(4609), b3(4606), ...saiShared], photoNote: saiNote, tourUrl: roomTour(17) },
   { slug: "gardenia", name: "Gardenia", block: "Sai Kuteera", desc: "Garden view room with a spacious front sit-out", price: 14999, photos: [...tourStills("gardenia", 3), b3(4633), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(14) },
   { slug: "begonia", name: "Begonia", block: "Sai Kuteera", desc: "Family room with two beds and coffee estate views", price: 20000, photos: [...tourStills("begonia", 4), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(22) },
   { slug: "bluebell", name: "Bluebell", block: "Sai Kuteera", desc: "Coffee estate view room with private balcony", price: 14999, photos: [...tourStills("bluebell", 4), ...saiShared], photoNote: fromTourNote, tourUrl: roomTour(20) },
