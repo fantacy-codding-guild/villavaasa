@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import PhotoGrid from "@/components/PhotoGrid";
 import Reveal from "@/components/Reveal";
 import TourFrame from "@/components/TourFrame";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Ornament } from "@/components/ui";
 import { BREAKFAST, CHECK_IN, CHECK_OUT, EXTRA_BED, getRoom, inr, rooms, whatsAppEnquiry } from "@/data/resort";
+import { roomLd, roomMeta } from "@/data/seo";
 
 export function generateStaticParams() {
   return rooms.map((r) => ({ slug: r.slug }));
@@ -15,9 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/rooms/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const room = getRoom(slug);
-  return room
-    ? { title: `${room.name} | Villa Vaasa`, description: `${room.name}, ${room.type} room: ${room.desc}. ${room.guests} guests, ${room.beds}. ${BREAKFAST}. ${room.block}, Villa Vaasa, Chikkamagaluru.` }
-    : {};
+  return room ? roomMeta(room) : {};
 }
 
 export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
@@ -27,6 +27,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
 
   return (
     <>
+      <JsonLd data={roomLd(room)} />
       <Header />
       <main className="bg-ivory pt-28">
         <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-10">

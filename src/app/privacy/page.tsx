@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { privacySections } from "@/data/resort";
+import { pageLd, pageMeta } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Notice | Villa Vaasa",
-  description: "How Villa Vaasa uses and protects the details you send with a booking request.",
-};
+export const metadata = pageMeta("/privacy");
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={pageLd("/privacy")} />
       <Header />
       <main className="px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Your information" title="Privacy Notice" />

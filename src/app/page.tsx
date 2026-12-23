@@ -28,6 +28,9 @@ import {
   rooms,
   roomTour,
 } from "@/data/resort";
+import { pageMeta } from "@/data/seo";
+
+export const metadata = pageMeta("/");
 
 // Phones get a portrait crop; the wide drone photo would be blurry when stretched to fit.
 const heroAlt = "Aerial view of Villa Vaasa resort and lake";

@@ -1,19 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { menuNote, menus } from "@/data/menu";
 import { whatsAppMessage } from "@/data/resort";
+import { pageLd, pageMeta, restaurantLd } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Savoury Restaurant Menu | Villa Vaasa",
-  description: "The Savoury restaurant menu at Villa Vaasa, Chikkamagaluru: breakfast, lunch and dinner with Indian, Chinese, Continental and Malnad dishes.",
-};
+export const metadata = pageMeta("/dining");
 
 export default function DiningPage() {
   return (
     <>
+      <JsonLd data={pageLd("/dining", restaurantLd)} />
       <Header />
       <main className="px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Dining" title="Savoury" />

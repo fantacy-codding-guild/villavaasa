@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { dayOut, inr, resortPhone, resortPhoneHref, whatsAppMessage } from "@/data/resort";
+import { dayOutLd, pageLd, pageMeta } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Day Out Package | Villa Vaasa",
-  description: "Spend a day at Villa Vaasa, Chikkamagaluru: pool, games, lake trail and dining at Savoury, 10 AM to 6 PM.",
-};
+export const metadata = pageMeta("/day-out");
 
 const sum = (i: 1 | 2) => dayOut.tariff.reduce((total, row) => total + row[i], 0);
 const adult = sum(1), child = sum(2);
@@ -20,6 +18,7 @@ export default function DayOutPage() {
   const cell = "px-4 py-3 text-right";
   return (
     <>
+      <JsonLd data={pageLd("/day-out", dayOutLd)} />
       <Header />
       <main className="px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Day Out" title="A day at Villa Vaasa" />

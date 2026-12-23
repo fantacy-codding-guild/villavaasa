@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cinzel, Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
-import { drone, siteUrl } from "@/data/resort";
+import JsonLd from "@/components/JsonLd";
+import { resortLocation, siteUrl } from "@/data/resort";
+import { pageMeta, resortLd } from "@/data/seo";
 
 // Headings: Cinzel, Roman inscription capitals like the lettering in the client's logo.
 const cinzel = Cinzel({
@@ -26,12 +28,20 @@ const jost = Jost({
   display: "swap",
 });
 
+// Defaults; each page sets its own through pageMeta() in src/data/seo.ts.
+const { title, description, openGraph } = pageMeta("/");
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  openGraph: { siteName: "Villa Vaasa", type: "website", locale: "en_IN", images: [drone[0]] },
-  title: "Villa Vaasa | Boutique Resort in Chikkamagaluru",
-  description:
-    "A boutique resort amid coffee estates and a private lake in Chikkamagaluru, Karnataka. A beautiful Vaasa for you.",
+  applicationName: "Villa Vaasa",
+  title,
+  description,
+  openGraph,
+  other: {
+    "geo.region": "IN-KA",
+    "geo.placename": "Chikkamagaluru, Karnataka",
+    "geo.position": `${resortLocation.lat};${resortLocation.lng}`,
+    ICBM: `${resortLocation.lat}, ${resortLocation.lng}`,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -41,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
+        <JsonLd data={resortLd} />
         {children}
       </body>
     </html>

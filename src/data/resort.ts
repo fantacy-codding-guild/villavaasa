@@ -1,8 +1,9 @@
 // All resort content lives here. Edit this file to change text, prices or photos.
 // Photo paths point to the web files made by `npm run images` (see scripts/optimize-images.mjs).
 
-// Set NEXT_PUBLIC_SITE_URL to the live domain before launch.
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// The live address, used for canonical links, the sitemap and share previews. It must be the www one:
+// villavaasa.com redirects there. NEXT_PUBLIC_SITE_URL can override it.
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.villavaasa.com";
 
 export const EXTRA_BED = 4500; // + GST, any room
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
@@ -21,6 +22,7 @@ export const whatsAppEnquiry = (roomName: string) =>
   whatsAppMessage(`Hello Villa Vaasa, I would like to enquire about the ${roomName} room.\nCheck-in date:\nCheck-out date:\nAdults:\nChildren and ages:`);
 export const resortMapsUrl =
   "https://www.google.com/maps/place/Villa+Vaasa+Homestay/@13.3210952,75.6977067,178m/data=!3m1!1e3!4m9!3m8!1s0x3bbb2700318ca8e9:0x434bd86fd58470ce!5m2!4m1!1i2!8m2!3d13.3212317!4d75.6981272";
+export const resortLocation = { lat: 13.3212317, lng: 75.6981272 }; // the pin on Google Maps
 export const resortMapEmbedUrl =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4000!2d75.6981272!3d13.3212317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbb2700318ca8e9%3A0x434bd86fd58470ce!2sVilla%20Vaasa%20Homestay!5e1!3m2!1sen!2sin!4v1797776270535!5m2!1sen!2sin";
 
@@ -301,8 +303,12 @@ export const privacySections = [
 ];
 
 export const faqs = [
-  ["Where is Villa Vaasa located?", `Villa Vaasa is in ${resortAddress}.`],
+  ["Where is Villa Vaasa located?", `Villa Vaasa is a boutique resort among coffee estates, beside a private lake, at ${resortAddress}. Chikkamagaluru is also spelt Chikmagalur.`],
   ["How far is Villa Vaasa from Bengaluru?", `${fromBengaluru}. Travel time varies with traffic and road works.`],
+  ["How many rooms does Villa Vaasa have, and what do they cost?", `Villa Vaasa has ${rooms.length} rooms. Tariffs range from ${inr(Math.min(...rooms.map((r) => r.price)))} to ${inr(Math.max(...rooms.map((r) => r.price)))} plus GST, depending on the room. Most rooms are for two guests; ${rooms.filter((r) => r.guests === 4).map((r) => r.name).join(", ").replace(/, ([^,]+)$/, " and $1")} are for four.`],
+  ["Is breakfast included?", "Yes. Breakfast is included in every room tariff."],
+  ["Can I see the rooms before I book?", "Yes. Every room page has photos and a 360° tour of that room."],
+  ["What is there to do at Villa Vaasa?", "Guests can swim in the open-air pool, walk the Vaasa Trail around the private lake, ride bicycles, and play billiards, snooker, table tennis, carrom, chess, badminton and basketball. Children have the Little Vaasa play area. Bonfires depend on the weather."],
   ["How do I book a room?", "Use the Book Now page to choose your room and dates and send a booking request. Our team will check availability and contact you to confirm. You can also call or WhatsApp us."],
   ["What are the check-in and check-out times?", `Check-in is from ${CHECK_IN} and check-out is by ${CHECK_OUT}. Early check-in and late check-out depend on availability.`],
   ["What ID do I need?", "Every guest must show a valid government-issued photo ID at check-in."],

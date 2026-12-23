@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import PhotoGrid from "@/components/PhotoGrid";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { galleryGroups } from "@/data/resort";
+import { pageLd, pageMeta } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Gallery | Villa Vaasa",
-  description: "Photos of the lake, pool, estate, restaurant, play area and rooms at Villa Vaasa, Chikkamagaluru.",
-};
+export const metadata = pageMeta("/gallery");
 
 export default function GalleryPage() {
   return (
     <>
+      <JsonLd data={pageLd("/gallery")} />
       <Header />
       <main className="px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Gallery" title="Moments at Villa Vaasa" />

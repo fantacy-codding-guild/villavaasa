@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { faqs } from "@/data/resort";
+import { faqLd, pageLd, pageMeta } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ | Villa Vaasa",
-  description: "Frequently asked questions about stays, rooms and guest facilities at Villa Vaasa.",
-};
+export const metadata = pageMeta("/faq");
 
 export default function FAQPage() {
   return (
     <>
+      <JsonLd data={pageLd("/faq", faqLd)} />
       <Header />
       <main className="bg-ivory px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Helpful answers" title="Frequently Asked Questions" />

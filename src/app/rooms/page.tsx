@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import RoomCard from "@/components/RoomCard";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { BREAKFAST, rooms, roomTypes } from "@/data/resort";
+import { pageLd, pageMeta, roomListLd } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Rooms & Villas | Villa Vaasa",
-  description: "Explore all rooms and villas at Villa Vaasa, Chikkamagaluru.",
-};
+export const metadata = pageMeta("/rooms");
 
 export default function RoomsPage() {
   return (
     <>
+      <JsonLd data={pageLd("/rooms", roomListLd)} />
       <Header />
       <main className="bg-gradient-to-b from-ivory to-peacock/10 px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Stay" title="Rooms & Villas" />

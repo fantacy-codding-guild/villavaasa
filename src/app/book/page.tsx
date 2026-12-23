@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import BookingForm from "@/components/BookingForm";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
+import { pageLd, pageMeta } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Book Your Stay | Villa Vaasa",
-  description: "Choose your room and dates and send a booking request to Villa Vaasa, Chikkamagaluru.",
-};
+export const metadata = pageMeta("/book");
 
 export default function BookPage() {
   return (
     <>
+      <JsonLd data={pageLd("/book")} />
       <Header />
       <main className="px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Reserve" title="Book your stay" />

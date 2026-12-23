@@ -111,6 +111,8 @@ user guide and staff training.
 - `scripts/optimize-images.mjs`: which original photo folder belongs to which room, and photo order.
 - `src/app/`: home, `rooms`, `rooms/[slug]`, `gallery`, `book`, `policies`, `faq`, `privacy`,
   `api/booking` (booking request endpoint), sitemap, robots, not-found.
+- `src/data/seo.ts`: every page's search title, description and keywords, and the structured data (JSON-LD). A new page needs
+  an entry in `pages` there (it joins the sitemap and `/llms.txt` by itself), `pageMeta()` and `<JsonLd>`.
 - `src/components/`: `Shell` (header, footer), `MobileMenu`, `ui` (Title, Ornament), `Reveal`, `RoomCard`,
   `TourFrame`, `PhotoGrid` (grid + full-screen viewer), `BookingForm`.
 - `src/lib/booking.ts` (form rules shared by browser and server), `src/lib/email.ts` (Resend emails).
@@ -144,7 +146,11 @@ Done (Phase 1):
   `/rooms`, `/gallery` with photo viewer, policies (client's full policy list), FAQ, privacy notice, 404.
 - Booking request form (`/book`): room, dates, guests, contact, ID upload; emails the resort with the ID
   attached and the guest a copy without it. Tested with a fake Resend only; **no real email sent yet**.
-- Logo, site icons, sitemap, robots, share image.
+- Logo, site icons, sitemap (22 pages with photos), robots, share previews.
+- Search setup (23 Dec 2026): canonical links, titles and descriptions with both spellings (Chikkamagaluru, Chikmagalur),
+  JSON-LD (Resort, HotelRoom offers, Restaurant, Day Out, FAQ, breadcrumbs), `/llms.txt` for AI assistants. The live address is
+  `https://www.villavaasa.com` (the bare domain redirects to it); `siteUrl` defaults to it. No ratings or reviews in the
+  structured data unless they are real. `/tour/` is marked noindex.
 - `/dining` (Savoury menu, 166 dishes, data in `src/data/menu.ts`) and `/day-out` (Day Out package, data in `resort.ts`).
 - 360° tour: each room page shows its own tour right under the title (`#nodeN` links, all 13 rooms); room
   cards carry a "360° Tour" badge.
@@ -181,8 +187,10 @@ Done (Phase 1):
 8a. Menu and Day Out prices state GST at 18%, as the client gave them: confirm with their CA. Day Out pool hours
    (10 AM - 5 PM) differ from the stay guests' outdoor activity timings (9-12, 4-7): confirm both.
 9. Approve ivory logo lettering on dark backgrounds.
-10. Hosting and domain (client's accounts). `villavaasa.com` currently points to a Squarespace site; keep its
-    Microsoft 365 email records when switching. Set `NEXT_PUBLIC_SITE_URL` and the email variables on the host.
+10. Hosting: `villavaasa.com` now runs on Vercel (seen 23 Dec 2026). Check it is in the client's account and that the email
+    variables are set there. Add the domain to Google Search Console and submit the sitemap. The Google Maps listing is
+    named "Villa Vaasa Homestay": the client should check its name, new phone number and website link. Add the resort's
+    Instagram address to the structured data (`sameAs`) once known.
 11. What share of bookings come from OTAs today? (iCal versus a paid channel manager.)
 12. Is the developer registered for GST?
 

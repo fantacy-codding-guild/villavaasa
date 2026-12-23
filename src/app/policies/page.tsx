@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
 import { Footer, Header } from "@/components/Shell";
 import { Title } from "@/components/ui";
 import { CHECK_IN, CHECK_OUT, natureAdvisory, policyGroups } from "@/data/resort";
+import { pageLd, pageMeta } from "@/data/seo";
 
-export const metadata: Metadata = {
-  title: "Guest Rules | Villa Vaasa",
-  description: "Check-in times, guest rules and resort policies for a comfortable, safe and pleasant stay at Villa Vaasa.",
-};
+export const metadata = pageMeta("/policies");
 
 export default function Policies() {
   return (
     <>
+      <JsonLd data={pageLd("/policies")} />
       <Header />
       <main className="bg-ivory px-5 pb-24 pt-36 sm:px-10">
         <Title as="h1" eyebrow="Guest information" title="Policies & Guest Rules" />
