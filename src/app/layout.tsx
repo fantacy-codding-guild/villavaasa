@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   title,
   description,
   openGraph,
+  // Google Search Console. A "Domain" property needs the same code as a DNS TXT record instead (Squarespace).
+  verification: { google: "ekk6G0ybguWn10O5op-vo83Bxf2M2yOi7Ljn8APT3qU" },
   other: {
     "geo.region": "IN-KA",
     "geo.placename": "Chikkamagaluru, Karnataka",
